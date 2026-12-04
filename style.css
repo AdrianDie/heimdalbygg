@@ -264,6 +264,7 @@ h1,h2,h3,h4 { line-height: 1.15; font-weight: 700; }
 .hero--page {
   min-height: 68vh;
   min-height: 68svh;
+  padding-top: 110px;
 }
 .hero--page .hero__inner { max-width: 760px; }
 .hero--page .hero__lead { max-width: 600px; }
