@@ -261,14 +261,6 @@ h1,h2,h3,h4 { line-height: 1.15; font-weight: 700; }
   border-color: #fff;
   color: #fff;
 }
-.hero__eyebrow {
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--clr-accent);
-  margin-bottom: 16px;
-}
 .hero--page {
   min-height: 68vh;
   min-height: 68svh;
