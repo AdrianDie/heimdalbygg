@@ -150,7 +150,6 @@ def skriv(sti, title, desc, body, data=""):
 
     sub = "".join(lenke(t["name"], t["slug"] + "/") for t in TJENESTER)
     meny = "".join(lenke(n, s) for n, s in (("Prosjekter", "prosjekter/"), ("Om oss", "om-oss/"), ("Kontakt", "kontakt/")))
-    flate = "".join(f'<a href="{r}{t["slug"]}/">{img(r, TFOTO[t["slug"]], "23vw", alt="")}<strong>{t["name"]}</strong><span>{t["card"]}</span></a>' for t in TJENESTER)
     html = f'''<!DOCTYPE html>
 <html lang="nb">
 <head>
@@ -178,7 +177,7 @@ def skriv(sti, title, desc, body, data=""):
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
 <header class="hode"><div class="ramme">
 <a class="hode__logo" href="{hjem}"><img src="{r}assets/logo-bla.png" width="400" height="406" alt="Heimdal Bygg, til forsiden"></a>
-<nav class="hode__nav" aria-label="Hovedmeny"><div class="ned{" ned--her" if sti[:-1] in TFOTO else ""}"><button type="button" aria-expanded="false" aria-controls="tjenestemeny">Tjenester{ikon("ned")}</button><div class="ned__flate" id="tjenestemeny"><div class="ramme">{flate}</div></div></div>{meny}</nav>
+<nav class="hode__nav" aria-label="Hovedmeny"><div class="ned{" ned--her" if sti[:-1] in TFOTO else ""}"><button type="button" aria-expanded="false" aria-controls="tjenestemeny">Tjenester{ikon("ned")}</button><div class="ned__flate" id="tjenestemeny">{sub}</div></div>{meny}</nav>
 <a class="knapp knapp--bla hode__cta" href="{r}kontakt/">Få et tilbud</a>
 <a class="ring" href="tel:+4741449843" aria-label="Ring Heimdal Bygg på 414 49 843">{ikon("tlf")}</a>
 <button type="button" class="menyknapp" aria-expanded="false" aria-controls="mobilmeny"><span>Meny</span><i></i></button>
@@ -278,7 +277,7 @@ def prosjektoversikt():
           "Se prosjekter fra Heimdal Bygg: nye bad, kjøkken, kjeller, tak og ombygging, med bilder fra før, underveis og etter.", f'''{brod(r, ledd)}
 <section class="sidetopp"><div class="ramme"><div class="apning apning--side"><h1>Prosjekter</h1><p>Et utvalg av jobbene våre. Der vi har bilder underveis, ser du også hva som ligger bak flisene.</p></div>
 {prosjektkort(r, [p["slug"] for p in PROSJEKTER])}</div></section>
-<section class="seksjon seksjon--tett"><div class="ramme"><h2>Flere arbeider</h2>{bilder(r, FLERE)}</div></section>{cta()}''', ld(smuler(ledd)))
+<section class="seksjon seksjon--tett"><div class="ramme"><h2>Flere jobber vi har gjort</h2>{bilder(r, FLERE)}</div></section>{cta()}''', ld(smuler(ledd)))
 
 
 def om_oss():
