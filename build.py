@@ -1,4 +1,5 @@
 """Bygger hele nettsiden fra innhold.py.  Kjør:  python build.py"""
+import hashlib
 import json
 import re
 import struct
@@ -11,12 +12,20 @@ from innhold import FLERE, FOTO, PARTNERE, PROSJEKTER, TJENESTER
 ROOT = Path(__file__).parent
 BASE = "https://www.heimdalbygg.no/"
 PRO = {p["slug"]: p for p in PROSJEKTER}
+FFV = "https://ffv.no/godkjente-vatromsbedrifter/"
 KVAL = [
-    ("Godkjent våtromsbedrift", "Vi bygger bad etter Byggebransjens våtromsnorm (BVN)."),
-    ("Sentralt godkjent foretak", "Vi har sentral godkjenning for ansvarsrett i byggesaker."),
-    ("Godkjent lærebedrift", "Vi er godkjent for å ta inn lærlinger."),
-    ("Registrert i Boligmappa", "Vi laster opp dokumentasjon av arbeidet og produktene vi har brukt."),
+    ("Godkjent våtromsbedrift", f'Vi bygger bad etter Byggebransjens våtromsnorm (BVN) og står i <a href="{FFV}" target="_blank" rel="noopener">listen til Fagrådet for våtrom</a>.'),
+    ("Dokumentasjon i Boligmappa", "Vi laster opp dokumentasjon av arbeidet og produktene vi har brukt."),
+    ("Én kontaktperson", "Vi koordinerer rørlegger, elektriker og de andre fagene for deg."),
 ]
+OM = "Heimdal Bygg AS er en tømrer- og murerbedrift på Heimdal i Trondheim, etablert i 2012. Bedriften har tre håndverkere og pusser opp bad, kjøkken og hele boliger, og bygger tilbygg og tak for privatpersoner og entreprenører i Trondheim og omegn."
+FAKTA = [
+    ("Etablert", "2012"), ("Ansatte", "Tre håndverkere"), ("Fag", "Tømrer- og murerarbeid"),
+    ("Område", "Trondheim og omegn"), ("Godkjenning", "Godkjent våtromsbedrift (BVN)"),
+    ("Daglig leder", "Eirik Stavelie"), ("Adresse", "Industriveien 39c, 7080 Heimdal"), ("Org.nr.", "999 136 001"),
+]
+VER = hashlib.md5((ROOT / "style.css").read_bytes() + (ROOT / "app.js").read_bytes()).hexdigest()[:8]
+IDAG = date.today().isoformat()
 IKON = {
     "tlf": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
     "sted": '<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -86,7 +95,7 @@ def partnere(r):
 
 def kval():
     rader = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in KVAL)
-    return f'<section class="seksjon lys"><div class="ramme"><h2>Godkjenninger</h2><dl class="liste">{rader}</dl></div></section>'
+    return f'<section class="seksjon lys"><div class="ramme"><h2>Trygghet i jobben</h2><dl class="liste">{rader}</dl></div></section>'
 
 
 def folk():
@@ -127,10 +136,15 @@ def brod(r, ledd):
 BEDRIFT = {
     "@type": "GeneralContractor", "@id": BASE + "#bedrift", "name": "Heimdal Bygg AS", "url": BASE,
     "logo": BASE + "assets/favicon.png", "image": BASE + "assets/og.jpg",
-    "description": "Tømrer- og murerbedrift i Trondheim. Oppussing av bad og våtrom, tilbygg og påbygg, vinduer og dører, murerarbeid og totalentreprise. BVN-godkjent våtromsbedrift og sentralt godkjent foretak.",
+    "description": "Tømrer- og murerbedrift i Trondheim. Oppussing av bad og våtrom, tilbygg og påbygg, vinduer og dører, murerarbeid og totalentreprise. Godkjent våtromsbedrift (BVN).",
     "telephone": "+4741449843", "email": "stavelie@heimdalbygg.no", "foundingDate": "2012-11-07", "taxID": "999136001",
     "address": {"@type": "PostalAddress", "streetAddress": "Industriveien 39c", "postalCode": "7080", "addressLocality": "Heimdal", "addressRegion": "Trøndelag", "addressCountry": "NO"},
-    "areaServed": {"@type": "City", "name": "Trondheim"},
+    "areaServed": {"@type": "City", "name": "Trondheim", "sameAs": "https://www.wikidata.org/wiki/Q25804"},
+    "geo": {"@type": "GeoCoordinates", "latitude": 63.34665, "longitude": 10.35643},
+    "numberOfEmployees": {"@type": "QuantitativeValue", "value": 3},
+    "employee": [{"@type": "Person", "name": "Eirik Stavelie", "jobTitle": "Daglig leder"}, {"@type": "Person", "name": "Håkon Stavelie"}],
+    "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "Godkjent våtromsbedrift", "recognizedBy": {"@type": "Organization", "name": "Fagrådet for våtrom (FFV)", "url": "https://ffv.no/"}},
+    "knowsAbout": ["Oppussing av bad", "Våtrom og membran", "Flislegging", "Tilbygg og påbygg", "Tak og undertak", "Vinduer og dører", "Oppussing av bolig", "Murerarbeid"],
     "contactPoint": [{"@type": "ContactPoint", "name": n, "telephone": t, "contactType": "customer service", "areaServed": "NO", "availableLanguage": "Norwegian"}
                      for n, t in (("Håkon Stavelie", "+4741449843"), ("Eirik Stavelie", "+4792431505"))],
     "sameAs": ["https://www.facebook.com/Heimdalbygg/", "https://www.instagram.com/heimdalbygg/"],
@@ -144,6 +158,12 @@ sider = []
 def skriv(sti, title, desc, body, data=""):
     r = "../" * sti.count("/")
     hjem = r or "./"
+    og = f"og/{sti.strip('/').replace('/', '-')}.jpg"
+    if not (ROOT / "assets" / og).exists():
+        og = "og.jpg"
+    if sti:
+        data = data + ld({"@type": "WebPage", "@id": BASE + sti, "url": BASE + sti, "name": title, "description": desc, "inLanguage": "nb-NO", "dateModified": IDAG,
+                          "isPartOf": {"@id": BASE + "#nettsted"}, "about": {"@id": BASE + "#bedrift"}, "primaryImageOfPage": BASE + "assets/" + og})
 
     def lenke(navn, s):
         return f'<a href="{r}{s}"{" aria-current=" + chr(34) + "page" + chr(34) if s == sti else ""}>{navn}</a>'
@@ -157,6 +177,7 @@ def skriv(sti, title, desc, body, data=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#0b4f9e">
 <link rel="icon" type="image/png" href="{r}assets/favicon.png">
 <link rel="apple-touch-icon" href="{r}assets/favicon.png">
@@ -165,13 +186,14 @@ def skriv(sti, title, desc, body, data=""):
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{BASE}{sti}">
-<meta property="og:image" content="{BASE}assets/og.jpg">
+<meta property="og:image" content="{BASE}assets/{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="Heimdal Bygg AS">
-{data}<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="{r}style.css">
+{data}<link rel="preload" href="{r}assets/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{r}style.css?v={VER}">
 </head>
 <body>
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
@@ -196,7 +218,7 @@ def skriv(sti, title, desc, body, data=""):
 <div class="fot__bunn"><p>&copy; 2026 Heimdal Bygg AS. Org.nr. 999 136 001</p><p>Nettside levert av <a href="https://dmarketing.no" target="_blank" rel="noopener">Dietrichs Marketing</a></p></div>
 </div></footer>
 <dialog class="lysboks" aria-label="Bilde"><button type="button" data-lukk aria-label="Lukk">{ikon("lukk")}</button><button type="button" data-steg="-1" aria-label="Forrige bilde">{ikon("forrige")}</button><img alt=""><button type="button" data-steg="1" aria-label="Neste bilde">{ikon("neste")}</button></dialog>
-<script src="{r}app.js"></script>
+<script src="{r}app.js?v={VER}" defer></script>
 </body>
 </html>
 '''
@@ -209,7 +231,7 @@ def skriv(sti, title, desc, body, data=""):
 def forside():
     skriv("", "Heimdal Bygg AS | Tømrer og oppussing i Trondheim",
           "Heimdal Bygg pusser opp bad, kjøkken og hele boliger i Trondheim. Tømrer- og murerarbeid, tilbygg, vinduer og dører. Godkjent våtromsbedrift, etablert 2012.",
-          f'''{helt("", "trapp-led", "Tømrer og oppussing i&nbsp;Trondheim", "Tre håndverkere som har jobbet sammen i over ti år. Vi tar bad, kjøkken, hele boliger, tilbygg og tak.", '<a class="knapp knapp--lys" href="kontakt/">Få et tilbud' + ikon("pil") + '</a><a class="knapp knapp--stille" href="prosjekter/">Se prosjekter</a>', side=False)}
+          f'''{helt("", "trapp-led", "Tømrer og oppussing i&nbsp;Trondheim", "Heimdal Bygg er tre håndverkere som har jobbet sammen i over ti år. Vi tar bad, kjøkken, hele boliger, tilbygg og tak.", '<a class="knapp knapp--lys" href="kontakt/">Få et tilbud' + ikon("pil") + '</a><a class="knapp knapp--stille" href="prosjekter/">Se prosjekter</a>', side=False)}
 <section class="seksjon" id="tjenester"><div class="ramme"><div class="apning"><h2>Hva skal du ha gjort?</h2><p>Vi gjør tømrer- og murerarbeidet selv, for både privatpersoner og entreprenører.</p></div>{tjenestekort("")}</div></section>
 {prosjektrad("", ["bad-pa-byasen", "rehabilitert-gavl", "bad-i-eldre-bolig"])}
 <section class="seksjon lys"><div class="ramme delt"><div class="tekst"><h2>Fra vannlekkasje til ny kjeller</h2><p class="stor">Etter en vannlekkasje måtte denne kjelleren bygges opp igjen. Vi avrettet gulvene, la ny laminat og monterte lister og terskler.</p><p><a class="knapp knapp--bla" href="prosjekter/kjeller-etter-vannlekkasje/" style="color:#fff">Se hele prosjektet</a></p></div>
@@ -217,7 +239,7 @@ def forside():
 <section class="seksjon"><div class="ramme"><div class="apning"><h2>Én kontaktperson for hele jobben</h2><p>Vi koordinerer rørlegger, elektriker og de andre fagene, så du får ett tilbud og én å ringe til.</p></div>
 <h3>Samarbeidspartnere</h3>{partnere("")}</div></section>
 {kval()}
-{cta()}''', ld(BEDRIFT))
+{cta()}''', ld(BEDRIFT, {"@type": "WebSite", "@id": BASE + "#nettsted", "url": BASE, "name": "Heimdal Bygg", "inLanguage": "nb-NO", "publisher": {"@id": BASE + "#bedrift"}}))
 
 
 def tjeneste(t):
@@ -257,20 +279,22 @@ def prosjekt(i, p):
     deler = "".join(
         f'<section class="seksjon seksjon--tett"><div class="ramme">{f'<div class="prosjekttekst"><h2>{h}</h2><p>{tekst}</p></div>' if h else ""}'
         f'{foretter(r, fe_par) if h and h == fe_del else ""}{bilder(r, navn)}</div></section>' for h, tekst, navn in p["deler"])
-    if p.get("partnere"):
-        deler += f'<section class="seksjon seksjon--tett"><div class="ramme"><p class="laget">I samarbeid med {p["partnere"]}.</p></div></section>'
+    tnavn = next(t["name"] for t in TJENESTER if t["slug"] == p["tjeneste"]).lower()
+    med = f'I samarbeid med {p["partnere"]}. ' if p.get("partnere") else ""
+    deler += f'<section class="seksjon seksjon--tett"><div class="ramme"><p class="laget">{med}<a href="{r}{p["tjeneste"]}/">Les mer om {tnavn}</a></p></div></section>'
     if p.get("video"):
         topp = f'''<section class="sidetopp"><div class="ramme delt"><div><h1>{p["name"]}</h1><p class="stor">{p["lead"]}</p></div>
 <video class="film" controls muted playsinline preload="none" poster="{r}assets/foto/{p["kort"]}.webp" width="720" height="1280" aria-label="Video av badet fra før til etter"><source src="{r}assets/{p["video"]}" type="video/mp4"></video></div></section>'''
     elif p.get("ved_siden"):
         punkt = "".join(f"<li>{escape(x)}</li>" for x in p["liste"])
-        topp = f'<section class="sidetopp"><div class="ramme delt"><div class="tekst"><h1>{p["name"]}</h1><p class="stor">{p["lead"]}</p><h3>Dette ble gjort</h3><ul>{punkt}</ul></div>{img(r, p["ved_siden"], "(max-width: 900px) 90vw, 45vw", lazy=False)}</div></section>'
+        topp = f'<section class="sidetopp"><div class="ramme delt"><div class="tekst"><h1>{p["name"]}</h1><p class="stor">{p["lead"]}</p><h2 class="liten">Dette ble gjort</h2><ul>{punkt}</ul></div>{img(r, p["ved_siden"], "(max-width: 900px) 90vw, 45vw", lazy=False)}</div></section>'
     else:
         foto = img(r, p["hero"], "90vw", lazy=False, cls="foto-bred") if p["hero"] else ""
         topp = f'<section class="sidetopp{"" if foto else " sidetopp--kort"}"><div class="ramme"><div class="apning apning--side"><h1>{p["name"]}</h1><p>{p["lead"]}</p></div>{foto}</div></section>'
     andre = [PROSJEKTER[(i + k) % len(PROSJEKTER)]["slug"] for k in (1, 2, 3)]
     skriv(sti, p["title"], f'{p["lead"]} Se bilder fra prosjektet, utført av Heimdal Bygg.',
-          f'{brod(r, ledd)}{topp}{deler}{prosjektrad(r, andre, "Flere prosjekter")}{cta("Planlegger du noe lignende?")}', ld(smuler(ledd)))
+          f'{brod(r, ledd)}{topp}{deler}{prosjektrad(r, andre, "Flere prosjekter")}{cta("Planlegger du noe lignende?")}',
+          ld(smuler(ledd), *([{"@type": "VideoObject", "name": p["name"] + ", fra før til etter", "description": p["lead"], "thumbnailUrl": f'{BASE}assets/foto/{p["kort"]}.webp', "uploadDate": "2026-12-06", "duration": "PT27S", "contentUrl": f'{BASE}assets/{p["video"]}'}] if p.get("video") else [])))
 
 
 def prosjektoversikt():
@@ -290,8 +314,9 @@ def om_oss():
 <p class="stor">Vi er en tømrer- og murerbedrift på Heimdal i Trondheim, etablert i 2012.</p>
 <p>Vi er tre ansatte som har jobbet sammen i over ti år. Godt samarbeid og yrkesstolthet betyr mye for oss, og det skal synes på arbeidet.</p>
 <p>Vi jobber for både privatpersoner og større entreprenører. På rør og elektro bruker vi faste samarbeidspartnere, så vi kan ta totalansvaret til avtalt pris og avtalt tid.</p></div>{par(r, "varebil", "stalbjelke")}</div></section>
-{kval()}
-<section class="seksjon"><div class="ramme"><h2>Samarbeids&shy;partnere</h2>{partnere(r)}</div></section>{cta()}''', ld(smuler(ledd)))
+<section class="seksjon lys"><div class="ramme smal"><h2>Kort om Heimdal Bygg</h2><dl class="fakta">{"".join(f"<div><dt>{a}</dt><dd>{c}</dd></div>" for a, c in FAKTA)}</dl></div></section>
+<section class="seksjon"><div class="ramme"><h2>Trygghet i jobben</h2><dl class="liste">{"".join(f"<div><dt>{a}</dt><dd>{c}</dd></div>" for a, c in KVAL)}</dl></div></section>
+<section class="seksjon seksjon--tett"><div class="ramme"><h2>Samarbeids&shy;partnere</h2>{partnere(r)}</div></section>{cta()}''', ld(smuler(ledd)))
 
 
 def kontakt():
@@ -313,5 +338,21 @@ for i, p in enumerate(PROSJEKTER):
 om_oss()
 kontakt()
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{BASE}{s}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n" for s in sider) + "</urlset>\n", encoding="utf-8", newline="\n")
+    f"  <url><loc>{BASE}{s}</loc><lastmod>{IDAG}</lastmod></url>\n" for s in sider) + "</urlset>\n", encoding="utf-8", newline="\n")
 print(len(sider), "sider")
+
+# llms.txt: kort og korrekt oversikt for AI-tjenester
+(ROOT / "llms.txt").write_text("# Heimdal Bygg AS\n\n> " + OM + "\n\n## Fakta\n" + "".join(f"- {a}: {c}\n" for a, c in FAKTA)
+    + "\n## Kontakt\n- Håkon Stavelie: 414 49 843\n- Eirik Stavelie: 924 31 505\n- E-post: stavelie@heimdalbygg.no\n- Kontaktside: " + BASE + "kontakt/\n"
+    + "\n## Tjenester\n" + "".join(f"- [{t['name']}]({BASE}{t['slug']}/): {t['card']}\n" for t in TJENESTER)
+    + "\n## Prosjekter\n" + "".join(f"- [{p['name']}]({BASE}prosjekter/{p['slug']}/): {p['lead']}\n" for p in PROSJEKTER)
+    + "\n## Spørsmål og svar\n" + "".join(f"\n### {q}\n{re.sub('<[^>]+>', '', a)}\n" for q, a in {q: a for t in TJENESTER for q, a in t["faq"]}.items()), encoding="utf-8", newline="\n")
+
+# 404-siden vises på alle ukjente adresser, så den må bruke lenker fra roten
+skriv("404/", "Fant ikke siden | Heimdal Bygg", "Siden finnes ikke. Gå til forsiden, prosjektene eller kontaktsiden til Heimdal Bygg.",
+      '<section class="sidetopp"><div class="ramme"><h1>Vi fant ikke siden</h1><p class="stor">Den kan ha fått ny adresse.</p><div class="knapper"><a class="knapp knapp--bla" href="../">Til forsiden</a></div></div></section>' + cta())
+side = (ROOT / "404/index.html").read_text(encoding="utf-8").replace("../", "/").replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex"')
+side = re.sub(r'<link rel="canonical"[^>]*>\n|<script type="application/ld\+json">.*?</script>\n', "", side)
+(ROOT / "404.html").write_text(side, encoding="utf-8", newline="\n")
+(ROOT / "404/index.html").unlink()
+(ROOT / "404").rmdir()
