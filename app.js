@@ -2,22 +2,14 @@
 const hode = document.querySelector('.hode');
 const knapp = document.querySelector('.menyknapp');
 const meny = document.getElementById('mobilmeny');
-const lenker = meny.querySelector('.mobilmeny__lenker');
-const tjenesteknapp = lenker.querySelector('button');
-const settTjenester = (apen) => {
-  tjenesteknapp.setAttribute('aria-expanded', apen);
-  document.getElementById('mobiltjenester').inert = !apen;
-};
 const settMeny = (apen) => {
   hode.classList.toggle('apen', apen);
   knapp.setAttribute('aria-expanded', apen);
   knapp.setAttribute('aria-label', apen ? 'Lukk meny' : 'Meny');
   meny.inert = !apen;
   document.body.style.overflow = apen ? 'hidden' : '';
-  if (!apen) settTjenester(false);
 };
 knapp.addEventListener('click', () => settMeny(meny.inert));
-tjenesteknapp.addEventListener('click', () => settTjenester(tjenesteknapp.getAttribute('aria-expanded') !== 'true'));
 meny.addEventListener('click', (e) => { if (e.target.closest('a')) settMeny(false); });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !meny.inert) { settMeny(false); knapp.focus(); }

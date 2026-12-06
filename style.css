@@ -71,22 +71,16 @@ button { font: inherit; color: inherit; }
 /* Mobilmeny: headeren og menyen blir én flate når den åpnes */
 .mobilmeny { position: absolute; top: 0; left: 0; right: 0; display: flex; flex-direction: column; height: 100dvh; padding: 100px 24px max(32px, env(safe-area-inset-bottom)); background: var(--natt); color: #fff; overflow-y: auto; visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .4s cubic-bezier(.32, .72, 0, 1), visibility .4s; }
 .mobilmeny :focus-visible { outline-color: #fff; }
-.mobilmeny__lenker > a, .mobilmeny__lenker > button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 72px; padding: 0; border: 0; background: none; color: #fff; font-size: 30px; font-weight: 500; letter-spacing: -.02em; text-align: left; text-decoration: none; cursor: pointer; }
-.mobilmeny__lenker > button .ikon { width: 26px; height: 26px; transition: transform .3s var(--kurve); }
-.mobilmeny__lenker > button[aria-expanded="true"] .ikon { transform: rotate(180deg); }
-.mobilmeny__sub { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s cubic-bezier(.32, .72, 0, 1), opacity .25s var(--kurve); }
-.mobilmeny__sub > div { min-height: 0; overflow: hidden; }
+.mobilmeny__lenker > a, .mobilmeny__lenker > p { display: flex; align-items: center; min-height: 72px; color: #fff; font-size: 30px; font-weight: 500; letter-spacing: -.02em; text-decoration: none; }
 .mobilmeny__sub a { display: flex; align-items: center; min-height: 52px; color: #dbe6f3; font-size: 19px; text-decoration: none; }
 .mobilmeny__sub a:last-child { margin-bottom: 20px; }
-button[aria-expanded="true"] + .mobilmeny__sub { grid-template-rows: 1fr; opacity: 1; }
 .mobilmeny__bunn { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: auto; padding-top: 40px; }
 .mobilmeny__bunn a:last-child { display: flex; align-items: center; gap: 10px; min-height: 54px; font-weight: 500; text-decoration: none; }
 .mobilmeny__lenker > *, .mobilmeny__bunn { opacity: 0; translate: 0 18px; transition: opacity .3s var(--kurve), translate .45s cubic-bezier(.32, .72, 0, 1); }
-.mobilmeny__lenker > .mobilmeny__sub { transition: grid-template-rows .35s cubic-bezier(.32, .72, 0, 1), opacity .25s var(--kurve); }
 .apen .mobilmeny { visibility: visible; clip-path: inset(0); }
-.apen .mobilmeny__lenker > :not(.mobilmeny__sub), .apen .mobilmeny__bunn { opacity: 1; translate: 0; }
-.apen .mobilmeny__sub { translate: 0; }
+.apen .mobilmeny__lenker > *, .apen .mobilmeny__bunn { opacity: 1; translate: 0; }
 .apen .mobilmeny__lenker > :nth-child(1) { transition-delay: .08s; }
+.apen .mobilmeny__lenker > :nth-child(2) { transition-delay: .1s; }
 .apen .mobilmeny__lenker > :nth-child(3) { transition-delay: .13s; }
 .apen .mobilmeny__lenker > :nth-child(4) { transition-delay: .18s; }
 .apen .mobilmeny__lenker > :nth-child(5) { transition-delay: .23s; }
