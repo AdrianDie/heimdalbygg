@@ -45,3 +45,41 @@ boks.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') vis(nr - 1);
   if (e.key === 'ArrowRight') vis(nr + 1);
 });
+
+/* Sveiperad på mobil: strek som viser hvor du er, piler, og et lite dytt første gang den vises */
+const pil = (d) => `<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+document.querySelectorAll('.sveip').forEach((rad) => {
+  const kort = [...rad.children];
+  const styring = document.createElement('div');
+  styring.className = 'sveipstyring';
+  styring.innerHTML = `<span class="sveipstyring__strek">${kort.map(() => '<i></i>').join('')}</span>
+    <button type="button" aria-label="Forrige">${pil('M19 12H5M11 6l-6 6 6 6')}</button>
+    <button type="button" aria-label="Neste">${pil('M5 12h14M13 6l6 6-6 6')}</button>`;
+  rad.after(styring);
+  const [forrige, neste] = styring.querySelectorAll('button');
+  const deler = styring.querySelectorAll('i');
+  let nr = 0;
+  const oppdater = () => {
+    const slutt = rad.scrollWidth - rad.clientWidth;
+    nr = slutt > 0 ? Math.round((rad.scrollLeft / slutt) * (kort.length - 1)) : 0;
+    deler.forEach((d, i) => d.classList.toggle('her', i === nr));
+    forrige.disabled = nr === 0;
+    neste.disabled = nr === kort.length - 1;
+  };
+  const ga = (i) => rad.scrollTo({ left: kort[i].offsetLeft - kort[0].offsetLeft, behavior: 'smooth' });
+  forrige.addEventListener('click', () => ga(nr - 1));
+  neste.addEventListener('click', () => ga(nr + 1));
+  rad.addEventListener('scroll', oppdater, { passive: true });
+  oppdater();
+
+  const mobil = matchMedia('(max-width: 699px) and (prefers-reduced-motion: no-preference)');
+  const vakt = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || !mobil.matches) return;
+    vakt.disconnect();
+    if (rad.scrollLeft > 0) return;
+    kort.forEach((k) => k.animate(
+      [{ transform: 'none' }, { transform: 'translateX(-44px)', offset: .4 }, { transform: 'none' }],
+      { duration: 1000, delay: 250, easing: 'ease-in-out' }));
+  }, { threshold: .6 });
+  vakt.observe(rad);
+});
