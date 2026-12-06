@@ -177,12 +177,14 @@ def skriv(sti, title, desc, body, data=""):
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
 <header class="hode"><div class="ramme">
 <a class="hode__logo" href="{hjem}"><img src="{r}assets/logo-bla.png" width="400" height="406" alt="Heimdal Bygg, til forsiden"></a>
+<a class="merke" href="{hjem}" aria-label="Heimdal Bygg, til forsiden"><span><img src="{r}assets/merke-bla.png" width="399" height="332" alt=""><img src="{r}assets/merke-hvit.png" width="399" height="332" alt=""></span>Heimdal Bygg</a>
 <nav class="hode__nav" aria-label="Hovedmeny"><div class="ned{" ned--her" if sti[:-1] in TFOTO else ""}"><button type="button" aria-expanded="false" aria-controls="tjenestemeny">Tjenester{ikon("ned")}</button><div class="ned__flate" id="tjenestemeny">{sub}</div></div>{meny}</nav>
 <a class="knapp knapp--bla hode__cta" href="{r}kontakt/">Få et tilbud</a>
 <a class="ring" href="tel:+4741449843" aria-label="Ring Heimdal Bygg på 414 49 843">{ikon("tlf")}</a>
-<button type="button" class="menyknapp" aria-expanded="false" aria-controls="mobilmeny"><span>Meny</span><i></i></button>
+<button type="button" class="menyknapp" aria-expanded="false" aria-controls="mobilmeny" aria-label="Meny"><i></i></button>
 </div>
-<nav class="mobilmeny" id="mobilmeny" aria-label="Mobilmeny" hidden><div class="ramme"><details open><summary>Tjenester{ikon("ned")}</summary><div>{sub}</div></details>{meny}<a class="knapp knapp--lys" href="tel:+4741449843">{ikon("tlf")}Ring 414 49 843</a></div></nav>
+<nav class="mobilmeny" id="mobilmeny" aria-label="Mobilmeny" inert><div class="mobilmeny__lenker"><button type="button" aria-expanded="false" aria-controls="mobiltjenester">Tjenester{ikon("ned")}</button><div class="mobilmeny__sub" id="mobiltjenester" inert><div>{sub}</div></div>{meny}</div>
+<div class="mobilmeny__bunn"><a class="knapp knapp--lys" href="{r}kontakt/">Få et tilbud{ikon("pil")}</a><a href="tel:+4741449843">{ikon("tlf")}414 49 843</a></div></nav>
 </header>
 <main id="innhold">
 {body}
