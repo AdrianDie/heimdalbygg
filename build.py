@@ -7,7 +7,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-from innhold import FLERE, FOTO, OMTALER, PARTNERE, PROSJEKTER, TJENESTER, VURDERING
+from innhold import FLERE, FOTO, INSTAGRAM, OMTALER, PARTNERE, PROSJEKTER, TJENESTER, VURDERING
 
 ROOT = Path(__file__).parent
 BASE = "https://www.heimdalbygg.no/"
@@ -323,7 +323,10 @@ def prosjektoversikt():
 <section class="sidetopp"><div class="ramme"><div class="apning apning--side"><h1>Prosjekter</h1><p>Et utvalg av jobbene våre. Der vi har bilder underveis, ser du også hva som ligger bak flisene.</p></div>
 <div class="filter" role="group" aria-label="Vis prosjekter" hidden>{"".join(f'<button type="button" data-vis="{k}" aria-pressed="{"false" if k else "true"}">{n}</button>' for k, n in FILTER)}</div>
 {prosjektkort(r, [p["slug"] for p in PROSJEKTER])}</div></section>
-<section class="seksjon seksjon--tett"><div class="ramme"><h2>Flere jobber vi har gjort</h2>{bilder(r, FLERE)}</div></section>{cta()}''', ld(smuler(ledd)))
+<section class="seksjon seksjon--tett"><div class="ramme"><h2>Flere jobber vi har gjort</h2>{bilder(r, FLERE)}</div></section>
+<section class="seksjon lys"><div class="ramme"><div class="omtaletopp"><div><h2>Fra Instagram</h2><p class="stor">Følg oss for bilder fra jobbene vi holder på med.</p></div>
+<div class="knapper"><a class="knapp knapp--bla" href="https://www.instagram.com/heimdalbygg/" target="_blank" rel="noopener">Følg på Instagram{ikon("pil")}</a><a class="knapp knapp--omriss" href="https://www.facebook.com/Heimdalbygg/" target="_blank" rel="noopener">Se Facebook</a></div></div>
+<div class="insta">{"".join(f'<a href="https://www.instagram.com/p/{i}/" target="_blank" rel="noopener" aria-label="{escape(FOTO[n])}, se innlegget på Instagram">{img(r, n, "(max-width: 699px) 45vw, 23vw", alt="")}</a>' for n, i in INSTAGRAM)}</div></div></section>{cta()}''', ld(smuler(ledd)))
 
 
 def om_oss():

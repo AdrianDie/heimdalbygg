@@ -49,6 +49,9 @@ FOTO = {
     "bad-rundt-speil": "Lite bad med rundt speil og dusj i hjørnet",
     "bad-regndusj": "Dusj med to dusjhoder og lys langs taket",
     "bad-terrazzo": "Bad med terrazzoflis og benk i tre",
+    "ig-dusj": "Nytt bad med lyse veggplater, dusj og servant under speil med lys",
+    "ig-marmor": "Toalett og servant mot flis i rød og grå marmor",
+    "ig-speil": "Stort rundt speil med lys over servant i tre",
     "tak-inngang": "Grått bygg med nytt svart tak og nye dører",
     "gavl": "Ferdig rehabilitert gavl med nytt panel",
     "bunnpris": "Nytt tak og panel over lasterampen til Bunnpris",
@@ -163,6 +166,9 @@ PROSJEKTER = [
 ]
 
 FLERE = ["bad-terrazzo", "trapp-led", "kjokken-lyst", "gang-garderobe", "bad-walkin", "gang-tegl", "stue-apen", "bad-messing"]
+
+# Utvalgte innlegg fra Instagram: (bilde, innlegg). Byttes for hånd.
+INSTAGRAM = [("verandador", "Df5CXf1hVRj"), ("ig-dusj", "DbJOFIkiu4H"), ("ig-marmor", "DEQPOnsIq-E"), ("ig-speil", "C2jZTm-x8Lf")]
 
 # Korte, ordrette utdrag fra Google. Tall og utdrag sjekket 6. desember 2026. Oppdater begge samtidig.
 VURDERING = ("5,0", 21)
