@@ -6,3 +6,7 @@
 wrangler.jsonc
 build.py
 .wrangler
+
+innhold.py
+__pycache__
+.gitignore
