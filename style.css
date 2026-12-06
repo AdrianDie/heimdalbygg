@@ -32,13 +32,15 @@ button { font: inherit; color: inherit; }
 
 /* Knapper */
 .knapper { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.knapp { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 10px 24px; border: 2px solid transparent; border-radius: 6px; font-weight: 600; text-decoration: none; transition: background-color .15s var(--kurve), color .15s var(--kurve); }
-.knapp--gul { background: var(--gul); color: #14202e; }
-.knapp--gul:hover { background: #fff; }
-.knapp--hvit { border-color: #fff; color: #fff; }
-.knapp--hvit:hover { background: #fff; color: var(--natt); }
-.knapp--bla { background: var(--bla); color: #fff; }
-.knapp--bla:hover { background: var(--natt); }
+.knapp { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 10px 24px; border: 1px solid transparent; border-radius: 2px; font-weight: 500; text-decoration: none; transition: background-color .15s var(--kurve), color .15s var(--kurve); }
+.knapp .ikon { width: 18px; height: 18px; transition: transform .2s var(--kurve); }
+.knapp--lys { background: #fff; color: var(--natt); }
+.knapp--lys:hover { background: var(--gul); }
+.knapp--lys:hover .ikon { transform: translateX(3px); }
+.knapp--stille { padding-inline: 12px; color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.knapp--stille:hover { text-decoration-color: var(--gul); text-decoration-thickness: 2px; }
+.knapp--bla { background: var(--natt); color: #fff; }
+.knapp--bla:hover { background: var(--bla); }
 .pil { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--gul); color: #14202e; transition: background-color .2s var(--kurve), color .2s var(--kurve); }
 .pil .ikon { width: 18px; height: 18px; }
 .mer { display: inline-flex; align-items: center; gap: 12px; font-weight: 500; text-decoration: none; }
@@ -69,11 +71,11 @@ button { font: inherit; color: inherit; }
 .mobilmeny .knapp { width: 100%; margin-top: 28px; }
 
 /* Delt toppfelt: bilde og blått felt */
-.helt { display: flex; flex-direction: column; background: var(--bla); color: #fff; }
-.helt > img { width: 100%; height: min(42svh, 360px); object-fit: cover; }
+.helt { display: flex; flex-direction: column; background: var(--natt); color: #fff; }
+.helt > img { width: 100%; height: min(48svh, 420px); object-fit: cover; object-position: 50% 42%; }
 .helt__tekst { padding: 32px var(--kant) 44px; }
-.helt h1 { color: #fff; }
-.helt p { margin-top: 18px; font-size: clamp(16px, 1.35vw, 19px); text-wrap: pretty; }
+.helt h1 { color: #fff; font-size: clamp(32px, 3.3vw, 47px); font-weight: 500; line-height: 1.15; }
+.helt p { max-width: 460px; margin-top: 18px; color: #dbe6f3; font-size: clamp(16px, 1.25vw, 18px); text-wrap: pretty; }
 .helt :focus-visible, .natt :focus-visible, .fot :focus-visible, .cta :focus-visible, .lysboks :focus-visible { outline-color: #fff; }
 
 /* Seksjoner */
@@ -201,9 +203,6 @@ button { font: inherit; color: inherit; }
 .lysboks [data-steg="1"] { right: 10px; }
 .lysboks [data-lukk] { top: 12px; right: 12px; }
 
-@media (max-width: 480px) {
-  .helt .knapp { flex: 1 1 auto; padding-inline: 16px; }
-}
 @media (min-width: 700px) {
   .teasere { grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
   .teasere--3 { grid-template-columns: repeat(3, 1fr); }
@@ -242,11 +241,11 @@ button { font: inherit; color: inherit; }
   .ned__flate span { display: block; font-size: 14px; }
   .hode__cta { display: inline-flex; min-height: 50px; margin-left: 18px; }
 
-  .helt { display: grid; grid-template-columns: 1fr 1fr; min-height: min(calc(100svh - 88px), 720px); }
+  .helt { display: grid; grid-template-columns: 46fr 54fr; min-height: min(calc(100svh - 88px), 720px); }
   .helt--side { min-height: 500px; }
   .helt { position: relative; }
-  .helt > img { position: absolute; grid-column: 1 / -1; inset: 0 0 0 50%; width: 50%; height: 100%; }
-  .helt__tekst { grid-column: 1; align-self: center; padding: 64px 64px 64px var(--kant); }
+  .helt > img { position: absolute; grid-column: 1 / -1; inset: 0 0 0 46%; width: 54%; height: 100%; }
+  .helt__tekst { grid-column: 1; align-self: center; padding: 64px 48px 64px var(--kant); }
   .apning { grid-template-columns: 2fr 1fr; align-items: end; gap: 80px; margin-bottom: 48px; }
   .rad { margin-bottom: 40px; }
   .seksjon h2 + *:not(p) { margin-top: 44px; }

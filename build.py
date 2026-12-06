@@ -69,7 +69,7 @@ def prosjektrad(r, slugs, tittel="Prosjekter"):
             f'<a class="mer" href="{r}prosjekter/">Se alle<span class="pil">{ikon("pil")}</span></a></div>{prosjektkort(r, slugs, "sveip")}</div></section>')
 
 
-TFOTO = {"bad-og-vatrom": "bad-terrazzo", "tilbygg-og-pabygg": "inngang-trapp", "vinduer-og-dorer": "tak-inngang", "oppussing": "trapp-led"}
+TFOTO = {"bad-og-vatrom": "bad-terrazzo", "tilbygg-og-pabygg": "inngang-trapp", "vinduer-og-dorer": "tak-inngang", "oppussing": "gang-garderobe"}
 
 
 def tjenestekort(r, skip=None):
@@ -183,7 +183,7 @@ def skriv(sti, title, desc, body, data=""):
 <a class="ring" href="tel:+4741449843" aria-label="Ring Heimdal Bygg på 414 49 843">{ikon("tlf")}</a>
 <button type="button" class="menyknapp" aria-expanded="false" aria-controls="mobilmeny"><span>Meny</span><i></i></button>
 </div>
-<nav class="mobilmeny" id="mobilmeny" aria-label="Mobilmeny" hidden><div class="ramme"><details open><summary>Tjenester{ikon("ned")}</summary><div>{sub}</div></details>{meny}<a class="knapp knapp--gul" href="tel:+4741449843">{ikon("tlf")}Ring 414 49 843</a></div></nav>
+<nav class="mobilmeny" id="mobilmeny" aria-label="Mobilmeny" hidden><div class="ramme"><details open><summary>Tjenester{ikon("ned")}</summary><div>{sub}</div></details>{meny}<a class="knapp knapp--lys" href="tel:+4741449843">{ikon("tlf")}Ring 414 49 843</a></div></nav>
 </header>
 <main id="innhold">
 {body}
@@ -208,7 +208,7 @@ def skriv(sti, title, desc, body, data=""):
 def forside():
     skriv("", "Heimdal Bygg AS | Tømrer og oppussing i Trondheim",
           "Heimdal Bygg pusser opp bad, kjøkken og hele boliger i Trondheim. Tømrer- og murerarbeid, tilbygg, vinduer og dører. Godkjent våtromsbedrift, etablert 2012.",
-          f'''{helt("", "stalbjelke", "Tømrer og oppussing i Trondheim", "Vi er tre håndverkere som har jobbet sammen i over ti år. Vi pusser opp bad, kjøkken og hele boliger, og bygger tilbygg og tak.", '<a class="knapp knapp--gul" href="kontakt/">Få et tilbud</a><a class="knapp knapp--hvit" href="prosjekter/">Se prosjekter</a>', side=False)}
+          f'''{helt("", "trapp-led", "Tømrer og oppussing i&nbsp;Trondheim", "Tre håndverkere som har jobbet sammen i over ti år. Vi tar bad, kjøkken, hele boliger, tilbygg og tak.", '<a class="knapp knapp--lys" href="kontakt/">Få et tilbud' + ikon("pil") + '</a><a class="knapp knapp--stille" href="prosjekter/">Se prosjekter</a>', side=False)}
 <section class="seksjon" id="tjenester"><div class="ramme"><div class="apning"><h2>Hva skal du ha gjort?</h2><p>Vi gjør tømrer- og murerarbeidet selv, for både privatpersoner og entreprenører.</p></div>{tjenestekort("")}</div></section>
 {prosjektrad("", ["bad-pa-byasen", "rehabilitert-gavl", "bad-i-eldre-bolig"])}
 <section class="seksjon lys"><div class="ramme delt"><div class="tekst"><h2>Fra vannlekkasje til ny kjeller</h2><p class="stor">Etter en vannlekkasje måtte denne kjelleren bygges opp igjen. Vi avrettet gulvene, la ny laminat og monterte lister og terskler.</p><p><a class="knapp knapp--bla" href="prosjekter/kjeller-etter-vannlekkasje/" style="color:#fff">Se hele prosjektet</a></p></div>
@@ -228,7 +228,7 @@ def tjeneste(t):
     steg = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["steg"])
     galleri = f'<section class="seksjon"><div class="ramme"><h2>Bilder fra jobber</h2>{bilder(r, t["galleri"])}</div></section>' if t["galleri"] else ""
     faq = "".join(f'<details><summary>{q}{ikon("ned")}</summary><p>{a}</p></details>' for q, a in t["faq"])
-    skriv(sti, t["title"], t["description"], f'''{helt(r, t["hero"], t["h1"], t["lead"], '<a class="knapp knapp--gul" href="../kontakt/">Få et tilbud</a>')}
+    skriv(sti, t["title"], t["description"], f'''{helt(r, t["hero"], t["h1"], t["lead"], '<a class="knapp knapp--lys" href="../kontakt/">Få et tilbud' + ikon("pil") + '</a>')}
 {brod(r, ledd)}
 <section class="sidetopp"><div class="ramme delt"><div class="tekst"><h2>{t["intro_h2"]}</h2>{intro}<h3>{t["list_h3"]}</h3><ul>{liste}</ul>{outro}</div>{par(r, *t["par"])}</div></section>
 <section class="seksjon lys"><div class="ramme"><h2>Slik foregår jobben</h2><ol class="steg">{steg}</ol></div></section>
