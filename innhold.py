@@ -181,6 +181,24 @@ OMTALER = [
     ("Særdeles høy kvalitet på utført arbeid", "Johan V.", "To bad"),
 ]
 
+# Forsiden. Kun det Heimdal Bygg allerede har sagt om seg selv: ingen priser, garantier eller befaring før Eirik har bekreftet det.
+STEG = [
+    ("Ta kontakt", "Ring eller send en e-post med noen bilder, og fortell hva du vil ha gjort."),
+    ("Få et tilbud", "Vi går gjennom ønskene dine og gir et uforpliktende tilbud."),
+    ("Vi gjør jobben", "Vi gjør tømrer- og murerarbeidet selv og koordinerer rørlegger, elektriker og de andre fagene."),
+    ("Ferdig og dokumentert", "Du får jobben til avtalt pris og avtalt tid, med dokumentasjon i Boligmappa."),
+]
+FAQ = [
+    ("Kan dere ta hele jobben?",
+     "Ja. Vi gjør tømrer- og murerarbeidet selv og bruker faste samarbeidspartnere på blant annet rør og elektro. Du har én kontaktperson hele veien."),
+    ("Hva koster det?",
+     "Det avhenger av størrelsen, materialene du velger og hvor mye som må gjøres med rør og elektro. Send gjerne bilder og omtrentlige mål, så gir vi deg et uforpliktende tilbud."),
+    ("Får jeg dokumentasjon på arbeidet?",
+     "Ja. Vi laster opp dokumentasjon av arbeidet og produktene vi har brukt i Boligmappa."),
+    ("Hvor i Trondheim jobber dere?",
+     'Vi holder til på Heimdal, like ved Tiller og Kattem, og tar oppdrag i Trondheim og omegn. Vi har blant annet <a href="prosjekter/bad-pa-byasen/">totalrenovert et bad på Byåsen</a>.'),
+]
+
 PARTNERE = [
     ("olokken.png", "O.Løkken", "Elektro", 380, 103),
     ("rorkompaniet.png", "Rørkompaniet Eft.", "Rørlegger", 380, 59),
@@ -358,8 +376,8 @@ TJENESTER = [
             ("Ferdig", "Du får et ferdig rom, til avtalt pris og avtalt tid."),
         ],
         "faq": [
-            ("Kan dere ta hele oppussingen?",
-             "Ja. Vi gjør tømrer- og murerarbeidet selv og koordinerer rørlegger og elektriker gjennom våre faste samarbeidspartnere."),
+            ("Tar dere totalrenovering av hele boligen?",
+             "Ja, vi pusser opp både enkeltrom og hele boliger. Vi gjør tømrer- og murerarbeidet selv og koordinerer rørlegger og elektriker gjennom våre faste samarbeidspartnere."),
             ("Hva koster oppussing?",
              "Det avhenger av hvor mye som skal gjøres og hvilke materialer du velger. Ta kontakt, så gir vi deg et uforpliktende tilbud."),
             ("Hvor holder dere til?",

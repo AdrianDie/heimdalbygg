@@ -6,8 +6,9 @@ import struct
 from datetime import date
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
-from innhold import FLERE, FOTO, INSTAGRAM, OMTALER, PARTNERE, PROSJEKTER, TJENESTER, VURDERING
+from innhold import FAQ, FLERE, FOTO, INSTAGRAM, OMTALER, PARTNERE, PROSJEKTER, STEG, TJENESTER, VURDERING
 
 ROOT = Path(__file__).parent
 BASE = "https://www.heimdalbygg.no/"
@@ -23,6 +24,8 @@ GOOGLE = "https://www.google.com/maps?cid=8697622353520765162&amp;hl=no"
 GOOGLE_SKRIV = "https://search.google.com/local/writereview?placeid=ChIJoxViJh4tbUYR6iga1HIptHg"
 STJERNER = '<svg class="stjerner" viewBox="0 0 120 24" aria-hidden="true">' + "".join(
     f'<path transform="translate({i * 24})" d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/>' for i in range(5)) + "</svg>"
+EPOST = "mailto:stavelie@heimdalbygg.no?subject=" + quote("Forespørsel om tilbud") + "&amp;body=" + quote(
+    "Hei!\r\n\r\nHva skal gjøres: \r\nSted: \r\nOmtrentlig størrelse: \r\nØnsket oppstart: \r\n\r\nNavn: \r\nTelefon: \r\n\r\n(Legg gjerne ved bilder)")
 FAKTA = [
     ("Etablert", "2012"), ("Ansatte", "Tre håndverkere"), ("Fag", "Tømrer- og murerarbeid"),
     ("Område", "Trondheim og omegn"), ("Godkjenning", "Godkjent våtromsbedrift (BVN)"),
@@ -82,7 +85,7 @@ def prosjektkort(r, slugs, cls="teasere teasere--rolig"):
 
 def prosjektrad(r, slugs, tittel="Prosjekter"):
     return (f'<section class="seksjon natt"><div class="ramme"><div class="rad"><h2>{tittel}</h2>'
-            f'<a class="mer" href="{r}prosjekter/">Se alle<span class="pil">{ikon("pil")}</span></a></div>{prosjektkort(r, slugs, "sveip")}</div></section>')
+            f'<a class="mer" href="{r}prosjekter/">Se alle {len(PROSJEKTER)}<span class="pil">{ikon("pil")}</span></a></div>{prosjektkort(r, slugs, "sveip")}</div></section>')
 
 
 TFOTO = {"bad-og-vatrom": "bad-terrazzo", "tilbygg-og-pabygg": "inngang-trapp", "vinduer-og-dorer": "tak-inngang", "oppussing": "trapp-led"}
@@ -100,9 +103,17 @@ def partnere(r):
         + f"<span>{fag}</span></li>" for f, n, fag, w, h in PARTNERE) + "</ul>"
 
 
-def kval():
-    rader = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in KVAL)
-    return f'<section class="seksjon lys"><div class="ramme"><h2>Trygghet i jobben</h2><dl class="liste">{rader}</dl></div></section>'
+def steg(punkt):
+    return '<ol class="steg">' + "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in punkt) + "</ol>"
+
+
+def faq(punkt):
+    return '<section class="seksjon"><div class="ramme smal"><h2>Spørsmål og svar</h2><div class="faq">' + "".join(
+        f'<details><summary>{q}{ikon("ned")}</summary><p>{a}</p></details>' for q, a in punkt) + "</div></div></section>"
+
+
+def faq_ld(punkt):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in punkt]}
 
 
 def omtaler():
@@ -116,7 +127,7 @@ def folk():
     def rad(lenke, ik, stor, liten):
         return f'<a href="{lenke}"><span class="pil">{ikon(ik)}</span><span><strong>{stor}</strong><small>{liten}</small></span></a>'
     return ('<div class="folk">' + rad("tel:+4741449843", "tlf", "414 49 843", "Håkon Stavelie") + rad("tel:+4792431505", "tlf", "924 31 505", "Eirik Stavelie")
-            + rad("mailto:stavelie@heimdalbygg.no", "post", "stavelie@heimdalbygg.no", "Legg gjerne ved bilder") + "</div>")
+            + rad(EPOST, "post", "stavelie@heimdalbygg.no", "Legg gjerne ved bilder") + "</div>")
 
 
 def cta(tittel="Vil du ha et tilbud?"):
@@ -245,16 +256,18 @@ def skriv(sti, title, desc, body, data=""):
 def forside():
     skriv("", "Heimdal Bygg AS | Tømrer og oppussing i Trondheim",
           "Heimdal Bygg pusser opp bad, kjøkken og hele boliger i Trondheim. Tømrer- og murerarbeid, tilbygg, vinduer og dører. Godkjent våtromsbedrift, etablert 2012.",
-          f'''{helt("", "eldre-ferdig", "Tømrer og oppussing i&nbsp;Trondheim", "Heimdal Bygg er tre håndverkere som har jobbet sammen i over ti år. Vi tar bad, kjøkken, hele boliger, tilbygg og tak.", '<a class="knapp knapp--lys" href="kontakt/">Få et tilbud' + ikon("pil") + '</a><a class="knapp knapp--stille" href="prosjekter/">Se prosjekter</a></div><div class="helt__google"><a href="#anmeldelser">' + STJERNER + f'<span>{VURDERING[0]} av 5 på Google, {VURDERING[1]} anmeldelser</span></a>', side=False)}
+          f'''{helt("", "eldre-ferdig", "Tømrer og oppussing i&nbsp;Trondheim", "Vi er tre håndverkere som tar totalansvaret for bad, kjøkken, hele boliger, tilbygg og tak. Til avtalt pris og avtalt tid.", '<a class="knapp knapp--lys" href="kontakt/">Få et tilbud' + ikon("pil") + '</a><a class="knapp knapp--stille" href="prosjekter/">Se prosjekter</a></div><div class="helt__google"><a href="#anmeldelser">' + STJERNER + f'<span>{VURDERING[0]} av 5 på Google, {VURDERING[1]} anmeldelser</span></a>', side=False)}
+<section class="trygt" aria-label="Trygghet"><ul class="ramme"><li><a href="{FFV}" target="_blank" rel="noopener">Godkjent våtromsbedrift</a><span>Bad etter våtromsnormen (BVN)</span></li><li><strong>Dokumentert i Boligmappa</strong><span>Både arbeid og produkter</span></li><li><strong>Etablert i 2012</strong><span>Samme gjeng i over ti år</span></li></ul></section>
 <section class="seksjon" id="tjenester"><div class="ramme"><div class="apning"><h2>Hva skal du ha gjort?</h2><p>Vi gjør tømrer- og murerarbeidet selv, for både privatpersoner og entreprenører.</p></div>{tjenestekort("")}</div></section>
-{prosjektrad("", ["bad-pa-byasen", "rehabilitert-gavl", "loftsbad"])}
+{prosjektrad("", ["bad-pa-byasen", "rehabilitert-gavl", "loftsbad", "kjokken", "nytt-tak", "glassgulv"])}
 {omtaler()}
 <section class="seksjon lys"><div class="ramme delt"><div class="tekst"><h2>Fra vannlekkasje til ny kjeller</h2><p class="stor">Etter en vannlekkasje måtte denne kjelleren bygges opp igjen. Vi avrettet gulvene, la ny laminat og monterte lister og terskler.</p><p><a class="knapp knapp--bla" href="prosjekter/kjeller-etter-vannlekkasje/" style="color:#fff">Se hele prosjektet</a></p></div>
 {foretter("", [("kjeller-for-1", "kjeller-etter-1")]).replace('class="foretter"', 'class="foretter foretter--en"')}</div></section>
-<section class="seksjon"><div class="ramme"><div class="apning"><h2>Én kontaktperson for hele jobben</h2><p>Vi koordinerer rørlegger, elektriker og de andre fagene, så du får ett tilbud og én å ringe til.</p></div>
-<h3>Samarbeidspartnere</h3>{partnere("")}</div></section>
-{kval()}
-{cta()}''', ld(BEDRIFT, {"@type": "WebSite", "@id": BASE + "#nettsted", "url": BASE, "name": "Heimdal Bygg", "inLanguage": "nb-NO", "publisher": {"@id": BASE + "#bedrift"}}))
+<section class="seksjon"><div class="ramme"><div class="apning"><h2>Én kontaktperson for hele jobben</h2><p>Du får ett tilbud og én å ringe til, også når flere fag er involvert.</p></div>
+{steg(STEG)}<div class="knapper"><a class="knapp knapp--bla" href="kontakt/">Få et tilbud{ikon("pil")}</a></div>
+<h3 class="partnertittel">Samarbeidspartnere</h3>{partnere("")}</div></section>
+{faq(FAQ).replace('class="seksjon"', 'class="seksjon lys"')}
+{cta()}''', ld(BEDRIFT, faq_ld(FAQ), {"@type": "WebSite", "@id": BASE + "#nettsted", "url": BASE, "name": "Heimdal Bygg", "inLanguage": "nb-NO", "publisher": {"@id": BASE + "#bedrift"}}))
 
 
 def tjeneste(t):
@@ -263,26 +276,24 @@ def tjeneste(t):
     intro = "".join(f"<p>{x}</p>" for x in t["intro"])
     liste = "".join(f"<li>{x}</li>" for x in t["list"])
     outro = f"<p>{t['outro']}</p>" if t["outro"] else ""
-    steg = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["steg"])
     plan = ""
     if t.get("plan"):
         h, ingress, punkt = t["plan"]
         plan = f'<section class="seksjon seksjon--tett"><div class="ramme"><div class="apning"><h2>{h}</h2><p>{ingress}</p></div><dl class="liste liste--4">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in punkt)}</dl></div></section>'
     galleri = f'<section class="seksjon"><div class="ramme"><h2>Bilder fra jobber</h2>{bilder(r, t["galleri"])}</div></section>' if t["galleri"] else ""
-    faq = "".join(f'<details><summary>{q}{ikon("ned")}</summary><p>{a}</p></details>' for q, a in t["faq"])
     skriv(sti, t["title"], t["description"], f'''{helt(r, t["hero"], t["h1"], t["lead"], '<a class="knapp knapp--lys" href="../kontakt/">Få et tilbud' + ikon("pil") + '</a>')}
 {brod(r, ledd)}
 <section class="sidetopp"><div class="ramme delt"><div class="tekst"><h2>{t["intro_h2"]}</h2>{intro}<h3>{t["list_h3"]}</h3><ul>{liste}</ul>{outro}</div>{par(r, *t["par"])}</div></section>
-{plan}<section class="seksjon lys"><div class="ramme"><h2>Slik foregår jobben</h2><ol class="steg">{steg}</ol></div></section>
+{plan}<section class="seksjon lys"><div class="ramme"><h2>Slik foregår jobben</h2>{steg(t["steg"])}<div class="knapper"><a class="knapp knapp--bla" href="../kontakt/">Få et tilbud{ikon("pil")}</a></div></div></section>
 {galleri}
 {prosjektrad(r, t["prosjekter"])}
-<section class="seksjon"><div class="ramme smal"><h2>Spørsmål og svar</h2><div class="faq">{faq}</div></div></section>
+{faq(t["faq"])}
 <section class="seksjon seksjon--tett"><div class="ramme"><h2>Andre tjenester</h2>{tjenestekort(r, t["slug"])}</div></section>
 {cta()}''',
           ld({"@type": "Service", "name": t["name"], "serviceType": t["name"], "description": t["description"], "url": BASE + sti, "areaServed": {"@type": "City", "name": "Trondheim"},
               "provider": {"@type": "GeneralContractor", "@id": BASE + "#bedrift", "name": "Heimdal Bygg AS", "telephone": "+4741449843", "url": BASE}},
              smuler(ledd),
-             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in t["faq"]]}))
+             faq_ld(t["faq"])))
 
 
 def foretter(r, parene):
@@ -370,7 +381,7 @@ print(len(sider), "sider")
     + "\n## Kontakt\n- Håkon Stavelie: 414 49 843\n- Eirik Stavelie: 924 31 505\n- E-post: stavelie@heimdalbygg.no\n- Kontaktside: " + BASE + "kontakt/\n"
     + "\n## Tjenester\n" + "".join(f"- [{t['name']}]({BASE}{t['slug']}/): {t['card']}\n" for t in TJENESTER)
     + "\n## Prosjekter\n" + "".join(f"- [{p['name']}]({BASE}prosjekter/{p['slug']}/): {p['lead']}\n" for p in PROSJEKTER)
-    + "\n## Spørsmål og svar\n" + "".join(f"\n### {q}\n{re.sub('<[^>]+>', '', a)}\n" for q, a in {q: a for t in TJENESTER for q, a in t["faq"]}.items()), encoding="utf-8", newline="\n")
+    + "\n## Spørsmål og svar\n" + "".join(f"\n### {q}\n{re.sub('<[^>]+>', '', a)}\n" for q, a in {**dict(FAQ), **{q: a for t in TJENESTER for q, a in t["faq"]}}.items()), encoding="utf-8", newline="\n")
 
 # 404-siden vises på alle ukjente adresser, så den må bruke lenker fra roten
 skriv("404/", "Fant ikke siden | Heimdal Bygg", "Siden finnes ikke. Gå til forsiden, prosjektene eller kontaktsiden til Heimdal Bygg.",
