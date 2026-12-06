@@ -183,7 +183,7 @@ OMTALER = [
 
 # Forsiden. Kun det Heimdal Bygg allerede har sagt om seg selv: ingen priser, garantier eller befaring før Eirik har bekreftet det.
 STEG = [
-    ("Ta kontakt", "Ring eller send en e-post med noen bilder, og fortell hva du vil ha gjort."),
+    ("Ta kontakt", "Ring oss eller send skjemaet, gjerne med noen bilder, og fortell hva du vil ha gjort."),
     ("Få et tilbud", "Vi går gjennom ønskene dine og gir et uforpliktende tilbud."),
     ("Vi gjør jobben", "Vi gjør tømrer- og murerarbeidet selv og koordinerer rørlegger, elektriker og de andre fagene."),
     ("Ferdig og dokumentert", "Du får jobben til avtalt pris og avtalt tid, med dokumentasjon i Boligmappa."),
@@ -194,7 +194,7 @@ FAQ = [
     ("Hva koster det?",
      "Det avhenger av størrelsen, materialene du velger og hvor mye som må gjøres med rør og elektro. Send gjerne bilder og omtrentlige mål, så gir vi deg et uforpliktende tilbud."),
     ("Får jeg dokumentasjon på arbeidet?",
-     "Ja. Vi laster opp dokumentasjon av arbeidet og produktene vi har brukt i Boligmappa."),
+     "Ja. Vi laster opp dokumentasjon av arbeidet og produktene vi har brukt i Boligmappa. Boligmappa er et digitalt arkiv for boligen, så papirene er lette å finne igjen hvis du skal selge eller pusse opp mer."),
     ("Hvor i Trondheim jobber dere?",
      'Vi holder til på Heimdal, like ved Tiller og Kattem, og tar oppdrag i Trondheim og omegn. Vi har blant annet <a href="prosjekter/bad-pa-byasen/">totalrenovert et bad på Byåsen</a>.'),
 ]
@@ -212,6 +212,7 @@ PARTNERE = [
 TJENESTER = [
     {
         "slug": "bad-og-vatrom",
+        "omtaler": ["Jomar L.", "Johan V.", "Øystein H."],
         "plan": ("Planlegger du nytt bad?", "Tenk gjennom dette før vi snakkes, så blir tilbudet mer presist.", [
             ("Hvem skal bruke badet?", "Småbarn, eldre og mange i huset gir ulike behov for plass, høyder og oppbevaring."),
             ("Skal noe flyttes?", "Å flytte toalett, dusj eller sluk gir mer arbeid med rør og gulv enn å beholde plasseringen."),
@@ -250,7 +251,7 @@ TJENESTER = [
         ],
         "faq": [
             ("Hva betyr det at dere er BVN-godkjent?",
-             "BVN står for Byggebransjens våtromsnorm, bransjens regler for hvordan våtrom skal bygges for å unngå fuktskader. Som godkjent våtromsbedrift bygger vi bad etter disse reglene."),
+             "BVN står for Byggebransjens våtromsnorm, bransjens regler for hvordan våtrom skal bygges for å unngå fuktskader. Som godkjent våtromsbedrift bygger vi bad etter disse reglene. For deg betyr det at tettesjiktet, altså det som hindrer vann i å trenge inn i vegger og gulv, bygges med kjente og prøvde løsninger."),
             ("Ordner dere rørlegger og elektriker?",
              "Ja. Vi har faste samarbeidspartnere innen VVS og elektro, blant andre Rørkompaniet Eft. og O.Løkken, og koordinerer dem for deg, så du har én kontaktperson gjennom hele jobben."),
             ("Hva koster det å pusse opp et bad?",
@@ -345,6 +346,7 @@ TJENESTER = [
     },
     {
         "slug": "oppussing",
+        "omtaler": ["Kristin R. H.", "Leo O.", "Øystein H."],
         "card": "Kjøkken, stue, soverom, gang og trapp, med én kontaktperson for alle fagene.",
         "name": "Oppussing",
         "title": "Oppussing i Trondheim | Kjøkken, stue og gang | Heimdal Bygg",

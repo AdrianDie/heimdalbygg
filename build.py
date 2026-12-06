@@ -16,7 +16,7 @@ PRO = {p["slug"]: p for p in PROSJEKTER}
 FFV = "https://ffv.no/godkjente-vatromsbedrifter/"
 KVAL = [
     ("Godkjent våtromsbedrift", f'Vi bygger bad etter Byggebransjens våtromsnorm (BVN) og står i <a href="{FFV}" target="_blank" rel="noopener">listen til Fagrådet for våtrom</a>.'),
-    ("Dokumentasjon i Boligmappa", "Vi laster opp dokumentasjon av arbeidet og produktene vi har brukt."),
+    ("Dokumentasjon i Boligmappa", "Vi laster opp dokumentasjon av arbeidet og produktene vi har brukt. Boligmappa er et digitalt arkiv for boligen, så papirene er lette å finne igjen hvis du skal selge eller pusse opp mer."),
     ("Én kontaktperson", "Vi koordinerer rørlegger, elektriker og de andre fagene for deg."),
 ]
 OM = "Heimdal Bygg AS er en tømrer- og murerbedrift på Heimdal i Trondheim, etablert i 2012. Bedriften har tre håndverkere og pusser opp bad, kjøkken og hele boliger, og bygger tilbygg og tak for privatpersoner og entreprenører i Trondheim og omegn."
@@ -116,11 +116,15 @@ def faq_ld(punkt):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in punkt]}
 
 
+def omtalekort(navn=None):
+    return '<div class="sveip">' + "".join(f'<figure class="omtale">{STJERNER}<blockquote>«{t}»</blockquote><figcaption><strong>{n}</strong>{f"<span>{hva}</span>" if hva else ""}</figcaption></figure>'
+        for t, n, hva in (OMTALER if navn is None else [o for k in navn for o in OMTALER if o[1] == k])) + "</div>"
+
+
 def omtaler():
-    kort = "".join(f'<figure class="omtale">{STJERNER}<blockquote>«{t}»</blockquote><figcaption><strong>{n}</strong>{f"<span>{hva}</span>" if hva else ""}</figcaption></figure>' for t, n, hva in OMTALER)
     return f'''<section class="seksjon" id="anmeldelser"><div class="ramme"><div class="omtaletopp"><div><h2>Hva kundene sier</h2><p class="snitt"><strong>{VURDERING[0]}</strong>{STJERNER}<span>{VURDERING[1]} anmeldelser på Google</span></p></div>
 <div class="knapper"><a class="knapp knapp--bla" href="{GOOGLE}" target="_blank" rel="noopener">Se alle anmeldelser{ikon("pil")}</a><a class="knapp knapp--omriss" href="{GOOGLE_SKRIV}" target="_blank" rel="noopener">Skriv en anmeldelse</a></div></div>
-<div class="sveip">{kort}</div></div></section>'''
+{omtalekort()}</div></section>'''
 
 
 def folk():
@@ -130,9 +134,9 @@ def folk():
             + rad(EPOST, "post", "stavelie@heimdalbygg.no", "Legg gjerne ved bilder") + "</div>")
 
 
-def cta(tittel="Vil du ha et tilbud?"):
+def cta(r, tittel="Vil du ha et tilbud?"):
     return f'''<section class="cta"><div class="ramme"><div><h2>{tittel}</h2>
-<p class="stor">Ring en av oss eller send en e-post, og fortell kort hva du vil ha gjort. Tilbudet er uforpliktende.</p></div>{folk()}</div></section>'''
+<p class="stor">Fortell kort hva du vil ha gjort, og legg gjerne ved bilder. Tilbudet er uforpliktende.</p><div class="knapper"><a class="knapp knapp--lys" href="{r}kontakt/">Fyll ut skjemaet{ikon("pil")}</a></div></div>{folk()}</div></section>'''
 
 
 def helt(r, foto, h1, tekst, knapper, side=True):
@@ -267,7 +271,7 @@ def forside():
 {steg(STEG)}<div class="knapper"><a class="knapp knapp--bla" href="kontakt/">Få et tilbud{ikon("pil")}</a></div>
 <h3 class="partnertittel">Samarbeidspartnere</h3>{partnere("")}</div></section>
 {faq(FAQ).replace('class="seksjon"', 'class="seksjon lys"')}
-{cta()}''', ld(BEDRIFT, faq_ld(FAQ), {"@type": "WebSite", "@id": BASE + "#nettsted", "url": BASE, "name": "Heimdal Bygg", "inLanguage": "nb-NO", "publisher": {"@id": BASE + "#bedrift"}}))
+{cta("")}''', ld(BEDRIFT, faq_ld(FAQ), {"@type": "WebSite", "@id": BASE + "#nettsted", "url": BASE, "name": "Heimdal Bygg", "inLanguage": "nb-NO", "publisher": {"@id": BASE + "#bedrift"}}))
 
 
 def tjeneste(t):
@@ -276,6 +280,7 @@ def tjeneste(t):
     intro = "".join(f"<p>{x}</p>" for x in t["intro"])
     liste = "".join(f"<li>{x}</li>" for x in t["list"])
     outro = f"<p>{t['outro']}</p>" if t["outro"] else ""
+    sagt = f'<section class="seksjon"><div class="ramme"><div class="rad"><h2>Hva kundene sier</h2><a class="mer" href="{GOOGLE}" target="_blank" rel="noopener">Se alle på Google<span class="pil">{ikon("pil")}</span></a></div>{omtalekort(t["omtaler"])}</div></section>' if t.get("omtaler") else ""
     plan = ""
     if t.get("plan"):
         h, ingress, punkt = t["plan"]
@@ -287,9 +292,9 @@ def tjeneste(t):
 {plan}<section class="seksjon lys"><div class="ramme"><h2>Slik foregår jobben</h2>{steg(t["steg"])}<div class="knapper"><a class="knapp knapp--bla" href="../kontakt/">Få et tilbud{ikon("pil")}</a></div></div></section>
 {galleri}
 {prosjektrad(r, t["prosjekter"])}
-{faq(t["faq"])}
+{sagt}{faq(t["faq"]).replace('class="seksjon"', 'class="seksjon lys"')}
 <section class="seksjon seksjon--tett"><div class="ramme"><h2>Andre tjenester</h2>{tjenestekort(r, t["slug"])}</div></section>
-{cta()}''',
+{cta(r)}''',
           ld({"@type": "Service", "name": t["name"], "serviceType": t["name"], "description": t["description"], "url": BASE + sti, "areaServed": {"@type": "City", "name": "Trondheim"},
               "provider": {"@type": "GeneralContractor", "@id": BASE + "#bedrift", "name": "Heimdal Bygg AS", "telephone": "+4741449843", "url": BASE}},
              smuler(ledd),
@@ -323,7 +328,7 @@ def prosjekt(i, p):
         topp = f'<section class="sidetopp{"" if foto else " sidetopp--kort"}"><div class="ramme"><div class="apning apning--side"><h1>{p["name"]}</h1><p>{p["lead"]}</p></div>{foto}</div></section>'
     andre = [PROSJEKTER[(i + k) % len(PROSJEKTER)]["slug"] for k in (1, 2, 3)]
     skriv(sti, p["title"], f'{p["lead"]} Se bilder fra prosjektet, utført av Heimdal Bygg.',
-          f'{brod(r, ledd)}{topp}{deler}{prosjektrad(r, andre, "Flere prosjekter")}{cta("Planlegger du noe lignende?")}',
+          f'{brod(r, ledd)}{topp}{deler}{prosjektrad(r, andre, "Flere prosjekter")}{cta(r, "Planlegger du noe lignende?")}',
           ld(smuler(ledd), *([{"@type": "VideoObject", "name": p["name"] + ", fra før til etter", "description": p["lead"], "thumbnailUrl": f'{BASE}assets/foto/{p["kort"]}.webp', "uploadDate": "2026-12-06", "duration": "PT27S", "contentUrl": f'{BASE}assets/{p["video"]}'}] if p.get("video") else [])))
 
 
@@ -337,7 +342,7 @@ def prosjektoversikt():
 <section class="seksjon seksjon--tett"><div class="ramme"><h2>Flere jobber vi har gjort</h2>{bilder(r, FLERE)}</div></section>
 <section class="seksjon lys"><div class="ramme"><div class="omtaletopp"><div><h2>Fra Instagram</h2><p class="stor">Følg oss for bilder fra jobbene vi holder på med.</p></div>
 <div class="knapper"><a class="knapp knapp--bla" href="https://www.instagram.com/heimdalbygg/" target="_blank" rel="noopener">Følg på Instagram{ikon("pil")}</a><a class="knapp knapp--omriss" href="https://www.facebook.com/Heimdalbygg/" target="_blank" rel="noopener">Se Facebook</a></div></div>
-<div class="insta">{"".join(f'<a href="https://www.instagram.com/p/{i}/" target="_blank" rel="noopener" aria-label="{escape(FOTO[n])}, se innlegget på Instagram">{img(r, n, "(max-width: 699px) 45vw, 23vw", alt="")}</a>' for n, i in INSTAGRAM)}</div></div></section>{cta()}''', ld(smuler(ledd)))
+<div class="insta">{"".join(f'<a href="https://www.instagram.com/p/{i}/" target="_blank" rel="noopener" aria-label="{escape(FOTO[n])}, se innlegget på Instagram">{img(r, n, "(max-width: 699px) 45vw, 23vw", alt="")}</a>' for n, i in INSTAGRAM)}</div></div></section>{cta(r)}''', ld(smuler(ledd)))
 
 
 def om_oss():
@@ -351,16 +356,24 @@ def om_oss():
 <section class="seksjon lys"><div class="ramme smal"><h2>Kort om Heimdal Bygg</h2><dl class="fakta">{"".join(f"<div><dt>{a}</dt><dd>{c}</dd></div>" for a, c in FAKTA)}</dl></div></section>
 <section class="seksjon"><div class="ramme"><h2>Trygghet i jobben</h2><dl class="liste">{"".join(f"<div><dt>{a}</dt><dd>{c}</dd></div>" for a, c in KVAL)}</dl></div></section>
 {omtaler().replace('class="seksjon"', 'class="seksjon seksjon--tett"')}
-<section class="seksjon seksjon--tett"><div class="ramme"><h2>Samarbeids&shy;partnere</h2>{partnere(r)}</div></section>{cta()}''', ld(smuler(ledd)))
+<section class="seksjon seksjon--tett"><div class="ramme"><h2>Samarbeids&shy;partnere</h2>{partnere(r)}</div></section>{cta(r)}''', ld(smuler(ledd)))
 
 
 def kontakt():
     r, ledd = "../", [("Kontakt", "kontakt/")]
     skriv("kontakt/", "Kontakt Heimdal Bygg | Få tilbud på oppussing i Trondheim",
           "Ring Håkon på 414 49 843 eller Eirik på 924 31 505, eller send e-post til stavelie@heimdalbygg.no. Heimdal Bygg, Industriveien 39c, 7080 Heimdal.", f'''{brod(r, ledd)}
-<section class="sidetopp"><div class="ramme delt delt--topp"><div><h1>Kontakt oss</h1><p class="stor">Ring en av oss, eller send en e-post med noen bilder og litt om hva du vil ha gjort.</p>
-{folk()}</div>
-<div class="tekst"><h2>Greit å ha klart</h2><ul><li>Hva som skal gjøres, og i hvilke rom</li><li>Omtrent hvor stort det er</li><li>Når du ønsker at jobben skal starte</li><li>Noen bilder av hvordan det ser ut i dag</li></ul></div></div></section>
+<section class="sidetopp"><div class="ramme delt delt--topp"><div><h1>Få et tilbud</h1><p class="stor">Fortell kort hva du vil ha gjort. Tilbudet er uforpliktende.</p>
+<form class="skjema" action="{r}api/kontakt" method="post" enctype="multipart/form-data">
+<label>Navn<input name="navn" autocomplete="name" maxlength="100" required></label>
+<label>Telefon<input name="telefon" type="tel" autocomplete="tel" maxlength="30" pattern="[+0-9 ]{{8,}}" title="Skriv telefonnummeret med minst åtte siffer" required></label>
+<label>Hva vil du ha gjort?<textarea name="jobb" rows="5" maxlength="4000" aria-describedby="jobbhjelp" required></textarea></label><small id="jobbhjelp">Skriv gjerne hvor det er, omtrent hvor stort det er og når du vil starte.</small>
+<label>Bilder (valgfritt)<input name="bilder" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple aria-describedby="bildehjelp"></label><small id="bildehjelp">Opptil fem bilder av hvordan det ser ut i dag.</small>
+<label class="skjema__felle" aria-hidden="true">Nettsted<input name="nettsted" tabindex="-1" autocomplete="off"></label>
+<button class="knapp knapp--bla">Send forespørsel</button>
+<p class="skjema__svar" role="status"></p>
+<small>Heimdal Bygg bruker opplysningene til å svare på forespørselen din.</small></form></div>
+<div><h2>Eller ring oss</h2>{folk()}</div></div></section>
 <section class="seksjon seksjon--tett"><div class="ramme"><h2>Industriveien&nbsp;39c, Heimdal</h2><iframe class="kart" src="https://www.google.com/maps?q=Industriveien+39c%2C+7080+Heimdal&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Heimdal Bygg på kart"></iframe></div></section>''', ld(smuler(ledd)))
 
 
@@ -385,7 +398,7 @@ print(len(sider), "sider")
 
 # 404-siden vises på alle ukjente adresser, så den må bruke lenker fra roten
 skriv("404/", "Fant ikke siden | Heimdal Bygg", "Siden finnes ikke. Gå til forsiden, prosjektene eller kontaktsiden til Heimdal Bygg.",
-      '<section class="sidetopp"><div class="ramme"><h1>Vi fant ikke siden</h1><p class="stor">Den kan ha fått ny adresse.</p><div class="knapper"><a class="knapp knapp--bla" href="../">Til forsiden</a></div></div></section>' + cta())
+      '<section class="sidetopp"><div class="ramme"><h1>Vi fant ikke siden</h1><p class="stor">Den kan ha fått ny adresse.</p><div class="knapper"><a class="knapp knapp--bla" href="../">Til forsiden</a></div></div></section>' + cta("../"))
 side = (ROOT / "404/index.html").read_text(encoding="utf-8").replace("../", "/").replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex"')
 side = re.sub(r'<link rel="canonical"[^>]*>\n|<script type="application/ld\+json">.*?</script>\n', "", side)
 (ROOT / "404.html").write_text(side, encoding="utf-8", newline="\n")

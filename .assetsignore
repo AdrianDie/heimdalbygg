@@ -5,6 +5,7 @@
 .assetsignore
 wrangler.jsonc
 build.py
+worker.js
 .wrangler
 
 innhold.py

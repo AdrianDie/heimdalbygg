@@ -96,3 +96,46 @@ if (filter) {
     prosjekter.forEach((p) => { p.hidden = Boolean(valgt.dataset.vis) && p.dataset.kat !== valgt.dataset.vis; });
   });
 }
+
+/* Kontaktskjema: bildene gjøres mindre på telefonen før de sendes */
+const skjema = document.querySelector('.skjema');
+if (skjema) {
+  const melding = skjema.querySelector('.skjema__svar');
+  const send = skjema.querySelector('button');
+  const si = (tekst, feil) => { melding.textContent = tekst; melding.classList.toggle('feil', feil); };
+  const krymp = async (fil) => {
+    try {
+      const b = await createImageBitmap(fil);
+      const skala = Math.min(1, 1800 / Math.max(b.width, b.height));
+      const c = document.createElement('canvas');
+      c.width = b.width * skala;
+      c.height = b.height * skala;
+      const flate = c.getContext('2d');
+      flate.fillStyle = '#fff';
+      flate.fillRect(0, 0, c.width, c.height);
+      flate.drawImage(b, 0, 0, c.width, c.height);
+      return (await new Promise((ok) => c.toBlob(ok, 'image/jpeg', .82))) || fil;
+    } catch { return fil; }
+  };
+  skjema.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(skjema);
+    const filer = data.getAll('bilder').filter((f) => f.size);
+    if (filer.length > 5) { si('Du kan legge ved opptil fem bilder.', true); return; }
+    send.disabled = true;
+    si('Sender …', false);
+    try {
+      data.delete('bilder');
+      for (const f of filer) data.append('bilder', await krymp(f), f.name);
+      const s = await fetch(skjema.action, { method: 'POST', body: data });
+      const tekst = s.headers.get('Content-Type')?.startsWith('text/plain') ? await s.text() : '';
+      if (!s.ok || !tekst) throw new Error(tekst);
+      si(tekst, false);
+      skjema.classList.add('skjema--sendt');
+      melding.scrollIntoView({ block: 'center', behavior: 'instant' });
+    } catch (f) {
+      si(f instanceof TypeError || !f.message ? 'Meldingen ble ikke sendt. Prøv igjen, eller ring oss på 414 49 843.' : f.message, true);
+    }
+    send.disabled = false;
+  });
+}

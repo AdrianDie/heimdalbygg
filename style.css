@@ -262,6 +262,21 @@ button { font: inherit; color: inherit; }
 .sidetopp .folk { margin-top: 28px; }
 .sidetopp .folk a { background: var(--lys); }
 .sidetopp .folk a:hover { background: var(--gul); }
+.skjema { display: grid; gap: 22px; margin-top: 32px; }
+.skjema label { display: grid; gap: 8px; color: var(--natt); font-weight: 600; }
+.skjema input, .skjema textarea { width: 100%; min-height: 54px; padding: 13px 16px; border: 1px solid #6d7f95; border-radius: 2px; background: #fff; color: var(--tekst); font: 400 16px/1.5 Sora, system-ui, sans-serif; }
+.skjema textarea { resize: vertical; }
+.skjema [type="file"] { padding: 10px; border-style: dashed; }
+.skjema ::file-selector-button { min-height: 34px; margin-right: 14px; padding: 0 14px; border: 0; border-radius: 2px; background: var(--lys); color: var(--natt); font: inherit; font-weight: 500; cursor: pointer; }
+.skjema small { font-size: 14px; }
+.skjema label + small { margin-top: -14px; }
+.skjema .skjema__felle { position: absolute; left: -9999px; }
+.skjema button:disabled { opacity: .6; cursor: default; }
+.skjema__svar { color: var(--natt); font-weight: 600; }
+.skjema__svar:empty { display: none; }
+.skjema__svar.feil { color: #b3261e; }
+.skjema--sendt > :not(.skjema__svar) { display: none; }
+.skjema--sendt .skjema__svar { padding: 28px; background: var(--lys); font-size: 18px; }
 .kart { display: block; width: 100%; height: 360px; border: 0; }
 .fot { padding-block: 48px 28px; background: var(--natt); color: #fff; font-size: 15px; }
 .fot h3 { margin-bottom: 8px; color: #fff; font-size: 16px; letter-spacing: 0; }
