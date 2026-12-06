@@ -2,7 +2,6 @@
 const knapp = document.querySelector('.menyknapp');
 const meny = document.getElementById('mobilmeny');
 const settMeny = (apen) => {
-  if (apen) document.querySelector('.hode').scrollIntoView({ behavior: 'instant' });
   knapp.setAttribute('aria-expanded', apen);
   meny.hidden = !apen;
   document.body.style.overflow = apen ? 'hidden' : '';
@@ -12,7 +11,16 @@ meny.addEventListener('click', (e) => { if (e.target.closest('a')) settMeny(fals
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !meny.hidden) { settMeny(false); knapp.focus(); }
 });
-matchMedia('(min-width: 901px)').addEventListener('change', () => settMeny(false));
+matchMedia('(min-width: 1000px)').addEventListener('change', () => settMeny(false));
+
+/* Tjenestemeny på PC */
+const ned = document.querySelector('.ned');
+const nedknapp = ned.querySelector('button');
+const settNed = (apen) => nedknapp.setAttribute('aria-expanded', apen);
+nedknapp.addEventListener('click', () => settNed(nedknapp.getAttribute('aria-expanded') !== 'true'));
+ned.addEventListener('mouseleave', () => settNed(false));
+ned.addEventListener('focusout', (e) => { if (!ned.contains(e.relatedTarget)) settNed(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') settNed(false); });
 
 /* Lysboks */
 const boks = document.querySelector('.lysboks');

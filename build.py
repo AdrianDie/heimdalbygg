@@ -57,23 +57,24 @@ def linje(navn, under=""):
     return f'<span class="teaser__linje"><span><strong>{navn}</strong>{f"<small>{under}</small>" if under else ""}</span><span class="pil">{ikon("pil")}</span></span>'
 
 
-def prosjektkort(r, slugs):
-    return '<div class="teasere teasere--rolig">' + "".join(
-        f'<a class="teaser" href="{r}prosjekter/{p["slug"]}/"><span class="teaser__foto">{img(r, p["kort"], "(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 23vw", alt="")}</span>{linje(p["name"], p["sted"])}</a>'
+def prosjektkort(r, slugs, cls="teasere teasere--rolig"):
+    sizes = "(max-width: 699px) 76vw, 30vw" if "sveip" in cls else "(max-width: 699px) 45vw, 23vw"
+    return f'<div class="{cls}">' + "".join(
+        f'<a class="teaser" href="{r}prosjekter/{p["slug"]}/"><span class="teaser__foto">{img(r, p["kort"], sizes, alt="")}</span>{linje(p["name"], p["sted"])}</a>'
         for p in (PRO[s] for s in slugs)) + "</div>"
 
 
-def prosjektrad(r, slugs, tittel="Prosjekter", tett=" seksjon--tett"):
-    return (f'<section class="seksjon{tett}"><div class="ramme"><div class="rad"><h2>{tittel}</h2>'
-            f'<a class="mer" href="{r}prosjekter/">Se alle prosjekter<span class="pil">{ikon("pil")}</span></a></div>{prosjektkort(r, slugs)}</div></section>')
+def prosjektrad(r, slugs, tittel="Prosjekter"):
+    return (f'<section class="seksjon natt"><div class="ramme"><div class="rad"><h2>{tittel}</h2>'
+            f'<a class="mer" href="{r}prosjekter/">Se alle<span class="pil">{ikon("pil")}</span></a></div>{prosjektkort(r, slugs, "sveip")}</div></section>')
 
 
-TFOTO = {"bad-og-vatrom": "bad-terrazzo", "tilbygg-og-pabygg": "stalbjelke", "vinduer-og-dorer": "verandador", "oppussing": "trapp-led"}
+TFOTO = {"bad-og-vatrom": "bad-terrazzo", "tilbygg-og-pabygg": "inngang-trapp", "vinduer-og-dorer": "tak-inngang", "oppussing": "trapp-led"}
 
 
 def tjenestekort(r, skip=None):
-    return f'<div class="teasere{" teasere--3" if skip else ""}">' + "".join(
-        f'<a class="teaser" href="{r}{t["slug"]}/"><span class="teaser__foto">{img(r, TFOTO[t["slug"]], "(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 30vw", alt="")}</span>{linje(t["name"])}</a>'
+    return f'<div class="{"sveip" if skip else "teasere teasere--vokser"}">' + "".join(
+        f'<a class="teaser" href="{r}{t["slug"]}/"><span class="teaser__foto">{img(r, TFOTO[t["slug"]], "(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 30vw", alt="")}</span>{linje(t["name"], t["card"] if not skip else "")}</a>'
         for t in TJENESTER if t["slug"] != skip) + "</div>"
 
 
@@ -83,16 +84,26 @@ def partnere(r):
         + f"<span>{fag}</span></li>" for f, n, fag, w, h in PARTNERE) + "</ul>"
 
 
-def kval(r):
+def kval():
     rader = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in KVAL)
-    return (f'<section class="seksjon seksjon--tett"><div class="ramme delt delt--midt"><div><h2>Godkjenninger</h2><dl class="liste">{rader}</dl></div>'
-            f'{img(r, "eldre-membran", "(max-width: 900px) 90vw, 45vw", cls="foto-stor")}</div></section>')
+    return f'<section class="seksjon lys"><div class="ramme"><h2>Godkjenninger</h2><dl class="liste">{rader}</dl></div></section>'
+
+
+def folk():
+    def rad(lenke, ik, stor, liten):
+        return f'<a href="{lenke}"><span class="pil">{ikon(ik)}</span><span><strong>{stor}</strong><small>{liten}</small></span></a>'
+    return ('<div class="folk">' + rad("tel:+4741449843", "tlf", "414 49 843", "Håkon Stavelie") + rad("tel:+4792431505", "tlf", "924 31 505", "Eirik Stavelie")
+            + rad("mailto:stavelie@heimdalbygg.no", "post", "stavelie@heimdalbygg.no", "Legg gjerne ved bilder") + "</div>")
 
 
 def cta(tittel="Vil du ha et tilbud?"):
-    return f'''<section class="cta"><div class="ramme"><h2>{tittel}</h2>
-<p>Ring eller send en e-post og fortell kort hva du vil ha gjort. Tilbudet er uforpliktende.</p>
-<div class="knapper"><a class="knapp knapp--hvit" href="tel:+4741449843">Ring 414 49 843</a><a class="knapp knapp--hvit" href="mailto:stavelie@heimdalbygg.no">Send e-post</a></div></div></section>'''
+    return f'''<section class="cta"><div class="ramme"><div><h2>{tittel}</h2>
+<p class="stor">Ring en av oss eller send en e-post, og fortell kort hva du vil ha gjort. Tilbudet er uforpliktende.</p></div>{folk()}</div></section>'''
+
+
+def helt(r, foto, h1, tekst, knapper, side=True):
+    return f'''<section class="helt{" helt--side" if side else ""}">{img(r, foto, "(max-width: 999px) 100vw, 50vw", lazy=False)}
+<div class="helt__tekst"><h1>{h1}</h1><p>{tekst}</p><div class="knapper">{knapper}</div></div></section>'''
 
 
 def par(r, a, b):
@@ -139,6 +150,7 @@ def skriv(sti, title, desc, body, data=""):
 
     sub = "".join(lenke(t["name"], t["slug"] + "/") for t in TJENESTER)
     meny = "".join(lenke(n, s) for n, s in (("Prosjekter", "prosjekter/"), ("Om oss", "om-oss/"), ("Kontakt", "kontakt/")))
+    flate = "".join(f'<a href="{r}{t["slug"]}/">{img(r, TFOTO[t["slug"]], "23vw", alt="")}<strong>{t["name"]}</strong><span>{t["card"]}</span></a>' for t in TJENESTER)
     html = f'''<!DOCTYPE html>
 <html lang="nb">
 <head>
@@ -146,7 +158,7 @@ def skriv(sti, title, desc, body, data=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0b4f9e">
 <link rel="icon" type="image/png" href="{r}assets/favicon.png">
 <link rel="apple-touch-icon" href="{r}assets/favicon.png">
 <link rel="canonical" href="{BASE}{sti}">
@@ -164,25 +176,20 @@ def skriv(sti, title, desc, body, data=""):
 </head>
 <body>
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
-<div class="topp"><div class="ramme"><a href="tel:+4741449843">{ikon("tlf")}414 49 843</a><a href="{r}kontakt/">{ikon("sted")}Heimdal, Trondheim</a></div></div>
 <header class="hode"><div class="ramme">
-<a class="hode__logo" href="{hjem}"><img src="{r}assets/logo-sort.png" width="400" height="406" alt="Heimdal Bygg, til forsiden"></a>
-<nav class="hode__nav" aria-label="Hovedmeny"><div class="ned"><a href="{hjem}#tjenester">Tjenester{ikon("ned")}</a><div class="ned__liste">{sub}</div></div>{meny}</nav>
-<a class="knapp knapp--linje hode__cta" href="{r}kontakt/">Få et tilbud</a>
-<button type="button" class="menyknapp" aria-expanded="false" aria-controls="mobilmeny" aria-label="Meny"><span></span><span></span><span></span></button>
+<a class="hode__logo" href="{hjem}"><img src="{r}assets/logo-bla.png" width="400" height="406" alt="Heimdal Bygg, til forsiden"></a>
+<nav class="hode__nav" aria-label="Hovedmeny"><div class="ned{" ned--her" if sti[:-1] in TFOTO else ""}"><button type="button" aria-expanded="false" aria-controls="tjenestemeny">Tjenester{ikon("ned")}</button><div class="ned__flate" id="tjenestemeny"><div class="ramme">{flate}</div></div></div>{meny}</nav>
+<a class="knapp knapp--bla hode__cta" href="{r}kontakt/">Få et tilbud</a>
+<a class="ring" href="tel:+4741449843" aria-label="Ring Heimdal Bygg på 414 49 843">{ikon("tlf")}</a>
+<button type="button" class="menyknapp" aria-expanded="false" aria-controls="mobilmeny"><span>Meny</span><i></i></button>
 </div>
-<nav class="mobilmeny" id="mobilmeny" aria-label="Mobilmeny" hidden><div class="ramme"><p>Tjenester</p><div class="mobilmeny__sub">{sub}</div>{meny}<a class="knapp knapp--fylt" href="tel:+4741449843">Ring 414 49 843</a></div></nav>
+<nav class="mobilmeny" id="mobilmeny" aria-label="Mobilmeny" hidden><div class="ramme"><details open><summary>Tjenester{ikon("ned")}</summary><div>{sub}</div></details>{meny}<a class="knapp knapp--gul" href="tel:+4741449843">{ikon("tlf")}Ring 414 49 843</a></div></nav>
 </header>
 <main id="innhold">
 {body}
 </main>
 <footer class="fot"><div class="ramme">
-<div class="fot__kontakt">
-<div>{ikon("tlf")}<h2>Telefon</h2><p>Håkon Stavelie<br><a href="tel:+4741449843">414 49 843</a></p><p>Eirik Stavelie<br><a href="tel:+4792431505">924 31 505</a></p></div>
-<div>{ikon("post")}<h2>E-post</h2><p>Fortell kort om jobben, og legg gjerne ved bilder.</p><p><a href="mailto:stavelie@heimdalbygg.no">stavelie@heimdalbygg.no</a></p></div>
-<div>{ikon("sted")}<h2>Adresse</h2><p>Industriveien 39c<br>7080 Heimdal</p><p><a href="{r}kontakt/">Se kart</a></p></div>
-</div>
-<div class="fot__lenker"><img src="{r}assets/logo-hvit.png" width="400" height="406" alt="Heimdal Bygg" loading="lazy">
+<div class="fot__lenker"><div><img src="{r}assets/logo-hvit.png" width="400" height="406" alt="Heimdal Bygg" loading="lazy"><p>Industriveien 39c<br>7080 Heimdal</p></div>
 <div><h3>Tjenester</h3>{sub}</div><div><h3>Heimdal Bygg</h3>{meny}</div>
 <div><h3>Følg oss</h3><a href="https://www.facebook.com/Heimdalbygg/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/heimdalbygg/" target="_blank" rel="noopener">Instagram</a></div></div>
 <div class="fot__bunn"><p>&copy; 2026 Heimdal Bygg AS. Org.nr. 999 136 001</p><p>Nettside levert av <a href="https://dmarketing.no" target="_blank" rel="noopener">Dietrichs Marketing</a></p></div>
@@ -201,15 +208,14 @@ def skriv(sti, title, desc, body, data=""):
 def forside():
     skriv("", "Heimdal Bygg AS | Tømrer og oppussing i Trondheim",
           "Heimdal Bygg pusser opp bad, kjøkken og hele boliger i Trondheim. Tømrer- og murerarbeid, tilbygg, vinduer og dører. Godkjent våtromsbedrift, etablert 2012.",
-          f'''<section class="helt">{img("", "bad-eik-hero", "100vw", lazy=False)}<div class="ramme"><div>
-<h1>Tømrer og oppussing i Trondheim</h1>
-<p>Vi er tre håndverkere som har jobbet sammen i over ti år. Vi pusser opp bad, kjøkken og hele boliger, og bygger tilbygg og tak.</p>
-<div class="knapper"><a class="knapp knapp--fylt" href="kontakt/">Få et tilbud</a><a class="knapp knapp--hvit" href="prosjekter/">Se prosjekter</a></div></div></div></section>
-<section class="seksjon" id="tjenester"><div class="ramme"><div class="apning"><h2>Våre tjenester</h2><p>Vi gjør tømrer- og murerarbeidet selv, for både privatpersoner og entreprenører.</p></div>{tjenestekort("")}</div></section>
-{prosjektrad("", ["bad-pa-byasen", "kjeller-etter-vannlekkasje", "tak-dorer-og-inngangsparti", "lasterampe-bunnpris"])}
-<section class="seksjon seksjon--tett"><div class="ramme"><div class="delt"><h2>Én kontaktperson for hele jobben</h2><div><p class="stor">Et bad trenger både tømrer, murer, rørlegger og elektriker. Vi koordinerer fagene med faste samarbeidspartnere, så du får ett tilbud og én å ringe til.</p><div class="knapper"><a class="knapp knapp--linje" href="om-oss/">Om Heimdal Bygg</a></div></div></div>
-<h3 class="partnertittel">Samarbeidspartnere</h3>{partnere("")}</div></section>
-{kval("")}
+          f'''{helt("", "stalbjelke", "Tømrer og oppussing i Trondheim", "Vi er tre håndverkere som har jobbet sammen i over ti år. Vi pusser opp bad, kjøkken og hele boliger, og bygger tilbygg og tak.", '<a class="knapp knapp--gul" href="kontakt/">Få et tilbud</a><a class="knapp knapp--hvit" href="prosjekter/">Se prosjekter</a>', side=False)}
+<section class="seksjon" id="tjenester"><div class="ramme"><div class="apning"><h2>Hva skal du ha gjort?</h2><p>Vi gjør tømrer- og murerarbeidet selv, for både privatpersoner og entreprenører.</p></div>{tjenestekort("")}</div></section>
+{prosjektrad("", ["bad-pa-byasen", "rehabilitert-gavl", "bad-i-eldre-bolig"])}
+<section class="seksjon lys"><div class="ramme delt"><div class="tekst"><h2>Fra vannlekkasje til ny kjeller</h2><p class="stor">Etter en vannlekkasje måtte denne kjelleren bygges opp igjen. Vi avrettet gulvene, la ny laminat og monterte lister og terskler.</p><p><a class="knapp knapp--bla" href="prosjekter/kjeller-etter-vannlekkasje/" style="color:#fff">Se hele prosjektet</a></p></div>
+{foretter("", [("kjeller-for-1", "kjeller-etter-1")]).replace('class="foretter"', 'class="foretter foretter--en"')}</div></section>
+<section class="seksjon"><div class="ramme"><div class="apning"><h2>Én kontaktperson for hele jobben</h2><p>Vi koordinerer rørlegger, elektriker og de andre fagene, så du får ett tilbud og én å ringe til.</p></div>
+<h3>Samarbeidspartnere</h3>{partnere("")}</div></section>
+{kval()}
 {cta()}''', ld(BEDRIFT))
 
 
@@ -220,17 +226,17 @@ def tjeneste(t):
     liste = "".join(f"<li>{x}</li>" for x in t["list"])
     outro = f"<p>{t['outro']}</p>" if t["outro"] else ""
     steg = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["steg"])
-    galleri = f'<section class="seksjon seksjon--tett"><div class="ramme"><h2>Bilder fra jobber</h2>{bilder(r, t["galleri"])}</div></section>' if t["galleri"] else ""
+    galleri = f'<section class="seksjon"><div class="ramme"><h2>Bilder fra jobber</h2>{bilder(r, t["galleri"])}</div></section>' if t["galleri"] else ""
     faq = "".join(f'<details><summary>{q}{ikon("ned")}</summary><p>{a}</p></details>' for q, a in t["faq"])
-    skriv(sti, t["title"], t["description"], f'''{brod(r, ledd)}
-<section class="sidetopp"><div class="ramme"><div class="apning apning--side"><h1>{t["h1"]}</h1><p>{t["lead"]}</p></div>{img(r, t["hero"], "90vw", lazy=False, cls="foto-bred")}</div></section>
-<section class="seksjon seksjon--tett"><div class="ramme delt delt--midt"><div class="tekst"><h2>{t["intro_h2"]}</h2>{intro}<h3>{t["list_h3"]}</h3><ul>{liste}</ul>{outro}</div>{par(r, *t["par"])}</div></section>
-<section class="seksjon seksjon--tett"><div class="ramme"><h2>Slik foregår jobben</h2><ol class="steg">{steg}</ol></div></section>
+    skriv(sti, t["title"], t["description"], f'''{helt(r, t["hero"], t["h1"], t["lead"], '<a class="knapp knapp--gul" href="../kontakt/">Få et tilbud</a>')}
+{brod(r, ledd)}
+<section class="sidetopp"><div class="ramme delt"><div class="tekst"><h2>{t["intro_h2"]}</h2>{intro}<h3>{t["list_h3"]}</h3><ul>{liste}</ul>{outro}</div>{par(r, *t["par"])}</div></section>
+<section class="seksjon lys"><div class="ramme"><h2>Slik foregår jobben</h2><ol class="steg">{steg}</ol></div></section>
 {galleri}
 {prosjektrad(r, t["prosjekter"])}
-{cta()}
-<section class="seksjon"><div class="ramme smal"><h2 class="midt">Spørsmål og svar</h2><div class="faq">{faq}</div></div></section>
-<section class="seksjon seksjon--tett"><div class="ramme"><h2>Andre tjenester</h2>{tjenestekort(r, t["slug"])}</div></section>''',
+<section class="seksjon"><div class="ramme smal"><h2>Spørsmål og svar</h2><div class="faq">{faq}</div></div></section>
+<section class="seksjon seksjon--tett"><div class="ramme"><h2>Andre tjenester</h2>{tjenestekort(r, t["slug"])}</div></section>
+{cta()}''',
           ld({"@type": "Service", "name": t["name"], "serviceType": t["name"], "description": t["description"], "url": BASE + sti, "areaServed": {"@type": "City", "name": "Trondheim"},
               "provider": {"@type": "GeneralContractor", "@id": BASE + "#bedrift", "name": "Heimdal Bygg AS", "telephone": "+4741449843", "url": BASE}},
              smuler(ledd),
@@ -253,17 +259,17 @@ def prosjekt(i, p):
     if p.get("partnere"):
         deler += f'<section class="seksjon seksjon--tett"><div class="ramme"><p class="laget">I samarbeid med {p["partnere"]}.</p></div></section>'
     if p.get("video"):
-        topp = f'''<section class="sidetopp"><div class="ramme delt delt--midt"><div><h1>{p["name"]}</h1><p class="stor">{p["lead"]}</p></div>
+        topp = f'''<section class="sidetopp"><div class="ramme delt"><div><h1>{p["name"]}</h1><p class="stor">{p["lead"]}</p></div>
 <video class="film" controls muted playsinline preload="none" poster="{r}assets/foto/{p["kort"]}.webp" width="720" height="1280" aria-label="Video av badet fra før til etter"><source src="{r}assets/{p["video"]}" type="video/mp4"></video></div></section>'''
     elif p.get("ved_siden"):
         punkt = "".join(f"<li>{escape(x)}</li>" for x in p["liste"])
-        topp = f'<section class="sidetopp"><div class="ramme delt delt--midt"><div class="tekst"><h1>{p["name"]}</h1><p class="stor">{p["lead"]}</p><h3>Dette ble gjort</h3><ul>{punkt}</ul></div>{img(r, p["ved_siden"], "(max-width: 900px) 90vw, 45vw", lazy=False)}</div></section>'
+        topp = f'<section class="sidetopp"><div class="ramme delt"><div class="tekst"><h1>{p["name"]}</h1><p class="stor">{p["lead"]}</p><h3>Dette ble gjort</h3><ul>{punkt}</ul></div>{img(r, p["ved_siden"], "(max-width: 900px) 90vw, 45vw", lazy=False)}</div></section>'
     else:
         foto = img(r, p["hero"], "90vw", lazy=False, cls="foto-bred") if p["hero"] else ""
         topp = f'<section class="sidetopp{"" if foto else " sidetopp--kort"}"><div class="ramme"><div class="apning apning--side"><h1>{p["name"]}</h1><p>{p["lead"]}</p></div>{foto}</div></section>'
-    andre = [PROSJEKTER[(i + k) % len(PROSJEKTER)]["slug"] for k in (1, 2, 3, 4)]
+    andre = [PROSJEKTER[(i + k) % len(PROSJEKTER)]["slug"] for k in (1, 2, 3)]
     skriv(sti, p["title"], f'{p["lead"]} Se bilder fra prosjektet, utført av Heimdal Bygg.',
-          f'{brod(r, ledd)}{topp}{deler}{cta("Planlegger du noe lignende?")}{prosjektrad(r, andre, "Flere prosjekter", "")}', ld(smuler(ledd)))
+          f'{brod(r, ledd)}{topp}{deler}{prosjektrad(r, andre, "Flere prosjekter")}{cta("Planlegger du noe lignende?")}', ld(smuler(ledd)))
 
 
 def prosjektoversikt():
@@ -279,22 +285,22 @@ def om_oss():
     r, ledd = "../", [("Om oss", "om-oss/")]
     skriv("om-oss/", "Om Heimdal Bygg | Tømrer- og murerbedrift på Heimdal",
           "Heimdal Bygg er en tømrer- og murerbedrift på Heimdal i Trondheim, etablert i 2012. Tre håndverkere som har jobbet sammen i over ti år.", f'''{brod(r, ledd)}
-<section class="sidetopp"><div class="ramme delt delt--midt"><div class="tekst"><h1>Om Heimdal Bygg</h1>
+<section class="sidetopp"><div class="ramme delt"><div class="tekst"><h1>Om Heimdal Bygg</h1>
 <p class="stor">Vi er en tømrer- og murerbedrift på Heimdal i Trondheim, etablert i 2012.</p>
 <p>Vi er tre ansatte som har jobbet sammen i over ti år. Godt samarbeid og yrkesstolthet betyr mye for oss, og det skal synes på arbeidet.</p>
 <p>Vi jobber for både privatpersoner og større entreprenører. På rør og elektro bruker vi faste samarbeidspartnere, så vi kan ta totalansvaret til avtalt pris og avtalt tid.</p></div>{par(r, "varebil", "stalbjelke")}</div></section>
-{kval(r)}
-<section class="seksjon seksjon--tett"><div class="ramme"><h2>Samarbeids&shy;partnere</h2>{partnere(r)}</div></section>{cta()}''', ld(smuler(ledd)))
+{kval()}
+<section class="seksjon"><div class="ramme"><h2>Samarbeids&shy;partnere</h2>{partnere(r)}</div></section>{cta()}''', ld(smuler(ledd)))
 
 
 def kontakt():
     r, ledd = "../", [("Kontakt", "kontakt/")]
     skriv("kontakt/", "Kontakt Heimdal Bygg | Få tilbud på oppussing i Trondheim",
           "Ring Håkon på 414 49 843 eller Eirik på 924 31 505, eller send e-post til stavelie@heimdalbygg.no. Heimdal Bygg, Industriveien 39c, 7080 Heimdal.", f'''{brod(r, ledd)}
-<section class="sidetopp"><div class="ramme delt"><div><h1>Kontakt oss</h1><p class="stor">Ring en av oss, eller send en e-post med noen bilder og litt om hva du vil ha gjort.</p>
-<dl class="kontakt"><div><dt>Håkon Stavelie</dt><dd><a href="tel:+4741449843">414 49 843</a></dd></div><div><dt>Eirik Stavelie</dt><dd><a href="tel:+4792431505">924 31 505</a></dd></div><div><dt>E-post</dt><dd><a href="mailto:stavelie@heimdalbygg.no">stavelie@heimdalbygg.no</a></dd></div></dl></div>
+<section class="sidetopp"><div class="ramme delt delt--topp"><div><h1>Kontakt oss</h1><p class="stor">Ring en av oss, eller send en e-post med noen bilder og litt om hva du vil ha gjort.</p>
+{folk()}</div>
 <div class="tekst"><h2>Greit å ha klart</h2><ul><li>Hva som skal gjøres, og i hvilke rom</li><li>Omtrent hvor stort det er</li><li>Når du ønsker at jobben skal starte</li><li>Noen bilder av hvordan det ser ut i dag</li></ul></div></div></section>
-<section class="seksjon seksjon--tett"><div class="ramme"><h2>Her holder vi til</h2><p class="stor">Industriveien 39c, 7080 Heimdal</p><iframe class="kart" src="https://www.google.com/maps?q=Industriveien+39c%2C+7080+Heimdal&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Heimdal Bygg på kart"></iframe></div></section>''', ld(smuler(ledd)))
+<section class="seksjon seksjon--tett"><div class="ramme"><h2>Industriveien&nbsp;39c, Heimdal</h2><iframe class="kart" src="https://www.google.com/maps?q=Industriveien+39c%2C+7080+Heimdal&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Heimdal Bygg på kart"></iframe></div></section>''', ld(smuler(ledd)))
 
 
 forside()
