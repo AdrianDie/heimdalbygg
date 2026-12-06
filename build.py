@@ -7,7 +7,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-from innhold import FLERE, FOTO, PARTNERE, PROSJEKTER, TJENESTER
+from innhold import FLERE, FOTO, OMTALER, PARTNERE, PROSJEKTER, TJENESTER, VURDERING
 
 ROOT = Path(__file__).parent
 BASE = "https://www.heimdalbygg.no/"
@@ -19,10 +19,14 @@ KVAL = [
     ("Én kontaktperson", "Vi koordinerer rørlegger, elektriker og de andre fagene for deg."),
 ]
 OM = "Heimdal Bygg AS er en tømrer- og murerbedrift på Heimdal i Trondheim, etablert i 2012. Bedriften har tre håndverkere og pusser opp bad, kjøkken og hele boliger, og bygger tilbygg og tak for privatpersoner og entreprenører i Trondheim og omegn."
+GOOGLE = "https://www.google.com/maps?cid=8697622353520765162&amp;hl=no"
+GOOGLE_SKRIV = "https://search.google.com/local/writereview?placeid=ChIJoxViJh4tbUYR6iga1HIptHg"
+STJERNER = '<svg class="stjerner" viewBox="0 0 120 24" aria-hidden="true">' + "".join(
+    f'<path transform="translate({i * 24})" d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/>' for i in range(5)) + "</svg>"
 FAKTA = [
     ("Etablert", "2012"), ("Ansatte", "Tre håndverkere"), ("Fag", "Tømrer- og murerarbeid"),
     ("Område", "Trondheim og omegn"), ("Godkjenning", "Godkjent våtromsbedrift (BVN)"),
-    ("Daglig leder", "Eirik Stavelie"), ("Adresse", "Industriveien 39c, 7080 Heimdal"), ("Org.nr.", "999 136 001"),
+    ("Daglig leder", "Eirik Stavelie"), ("Adresse", "Industriveien 39c, 7080 Heimdal"), ("Org.nr.", "999 136 001"), ("Google", f"{VURDERING[0]} av 5 ({VURDERING[1]} anmeldelser, desember 2026)"),
 ]
 VER = hashlib.md5((ROOT / "style.css").read_bytes() + (ROOT / "app.js").read_bytes()).hexdigest()[:8]
 IDAG = date.today().isoformat()
@@ -66,10 +70,13 @@ def linje(navn, under=""):
     return f'<span class="teaser__linje"><span><strong>{navn}</strong>{f"<small>{under}</small>" if under else ""}</span><span class="pil">{ikon("pil")}</span></span>'
 
 
+FILTER = [("", "Alle"), ("bad", "Bad"), ("ute", "Tak og fasade"), ("inne", "Innvendig")]
+
+
 def prosjektkort(r, slugs, cls="teasere teasere--rolig"):
     sizes = "(max-width: 699px) 76vw, 30vw" if "sveip" in cls else "(max-width: 699px) 45vw, 23vw"
     return f'<div class="{cls}">' + "".join(
-        f'<a class="teaser" href="{r}prosjekter/{p["slug"]}/"><span class="teaser__foto">{img(r, p["kort"], sizes, alt="")}</span>{linje(p["name"], p["sted"])}</a>'
+        f'<a class="teaser" data-kat="{p["kat"]}" href="{r}prosjekter/{p["slug"]}/"><span class="teaser__foto">{img(r, p["kort"], sizes, alt="")}</span>{linje(p["name"], p["sted"])}</a>'
         for p in (PRO[s] for s in slugs)) + "</div>"
 
 
@@ -78,7 +85,7 @@ def prosjektrad(r, slugs, tittel="Prosjekter"):
             f'<a class="mer" href="{r}prosjekter/">Se alle<span class="pil">{ikon("pil")}</span></a></div>{prosjektkort(r, slugs, "sveip")}</div></section>')
 
 
-TFOTO = {"bad-og-vatrom": "bad-terrazzo", "tilbygg-og-pabygg": "inngang-trapp", "vinduer-og-dorer": "tak-inngang", "oppussing": "gang-garderobe"}
+TFOTO = {"bad-og-vatrom": "bad-terrazzo", "tilbygg-og-pabygg": "inngang-trapp", "vinduer-og-dorer": "tak-inngang", "oppussing": "trapp-led"}
 
 
 def tjenestekort(r, skip=None):
@@ -96,6 +103,13 @@ def partnere(r):
 def kval():
     rader = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in KVAL)
     return f'<section class="seksjon lys"><div class="ramme"><h2>Trygghet i jobben</h2><dl class="liste">{rader}</dl></div></section>'
+
+
+def omtaler():
+    kort = "".join(f'<figure class="omtale">{STJERNER}<blockquote>«{t}»</blockquote><figcaption><strong>{n}</strong>{f"<span>{hva}</span>" if hva else ""}</figcaption></figure>' for t, n, hva in OMTALER)
+    return f'''<section class="seksjon" id="anmeldelser"><div class="ramme"><div class="omtaletopp"><div><h2>Hva kundene sier</h2><p class="snitt"><strong>{VURDERING[0]}</strong>{STJERNER}<span>{VURDERING[1]} anmeldelser på Google</span></p></div>
+<div class="knapper"><a class="knapp knapp--bla" href="{GOOGLE}" target="_blank" rel="noopener">Se alle anmeldelser{ikon("pil")}</a><a class="knapp knapp--omriss" href="{GOOGLE_SKRIV}" target="_blank" rel="noopener">Skriv en anmeldelse</a></div></div>
+<div class="sveip">{kort}</div></div></section>'''
 
 
 def folk():
@@ -231,9 +245,10 @@ def skriv(sti, title, desc, body, data=""):
 def forside():
     skriv("", "Heimdal Bygg AS | Tømrer og oppussing i Trondheim",
           "Heimdal Bygg pusser opp bad, kjøkken og hele boliger i Trondheim. Tømrer- og murerarbeid, tilbygg, vinduer og dører. Godkjent våtromsbedrift, etablert 2012.",
-          f'''{helt("", "trapp-led", "Tømrer og oppussing i&nbsp;Trondheim", "Heimdal Bygg er tre håndverkere som har jobbet sammen i over ti år. Vi tar bad, kjøkken, hele boliger, tilbygg og tak.", '<a class="knapp knapp--lys" href="kontakt/">Få et tilbud' + ikon("pil") + '</a><a class="knapp knapp--stille" href="prosjekter/">Se prosjekter</a>', side=False)}
+          f'''{helt("", "eldre-ferdig", "Tømrer og oppussing i&nbsp;Trondheim", "Heimdal Bygg er tre håndverkere som har jobbet sammen i over ti år. Vi tar bad, kjøkken, hele boliger, tilbygg og tak.", '<a class="knapp knapp--lys" href="kontakt/">Få et tilbud' + ikon("pil") + '</a><a class="knapp knapp--stille" href="prosjekter/">Se prosjekter</a></div><div class="helt__google"><a href="#anmeldelser">' + STJERNER + f'<span>{VURDERING[0]} av 5 på Google, {VURDERING[1]} anmeldelser</span></a>', side=False)}
 <section class="seksjon" id="tjenester"><div class="ramme"><div class="apning"><h2>Hva skal du ha gjort?</h2><p>Vi gjør tømrer- og murerarbeidet selv, for både privatpersoner og entreprenører.</p></div>{tjenestekort("")}</div></section>
-{prosjektrad("", ["bad-pa-byasen", "rehabilitert-gavl", "bad-i-eldre-bolig"])}
+{prosjektrad("", ["bad-pa-byasen", "rehabilitert-gavl", "loftsbad"])}
+{omtaler()}
 <section class="seksjon lys"><div class="ramme delt"><div class="tekst"><h2>Fra vannlekkasje til ny kjeller</h2><p class="stor">Etter en vannlekkasje måtte denne kjelleren bygges opp igjen. Vi avrettet gulvene, la ny laminat og monterte lister og terskler.</p><p><a class="knapp knapp--bla" href="prosjekter/kjeller-etter-vannlekkasje/" style="color:#fff">Se hele prosjektet</a></p></div>
 {foretter("", [("kjeller-for-1", "kjeller-etter-1")]).replace('class="foretter"', 'class="foretter foretter--en"')}</div></section>
 <section class="seksjon"><div class="ramme"><div class="apning"><h2>Én kontaktperson for hele jobben</h2><p>Vi koordinerer rørlegger, elektriker og de andre fagene, så du får ett tilbud og én å ringe til.</p></div>
@@ -249,12 +264,16 @@ def tjeneste(t):
     liste = "".join(f"<li>{x}</li>" for x in t["list"])
     outro = f"<p>{t['outro']}</p>" if t["outro"] else ""
     steg = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["steg"])
+    plan = ""
+    if t.get("plan"):
+        h, ingress, punkt = t["plan"]
+        plan = f'<section class="seksjon seksjon--tett"><div class="ramme"><div class="apning"><h2>{h}</h2><p>{ingress}</p></div><dl class="liste liste--4">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in punkt)}</dl></div></section>'
     galleri = f'<section class="seksjon"><div class="ramme"><h2>Bilder fra jobber</h2>{bilder(r, t["galleri"])}</div></section>' if t["galleri"] else ""
     faq = "".join(f'<details><summary>{q}{ikon("ned")}</summary><p>{a}</p></details>' for q, a in t["faq"])
     skriv(sti, t["title"], t["description"], f'''{helt(r, t["hero"], t["h1"], t["lead"], '<a class="knapp knapp--lys" href="../kontakt/">Få et tilbud' + ikon("pil") + '</a>')}
 {brod(r, ledd)}
 <section class="sidetopp"><div class="ramme delt"><div class="tekst"><h2>{t["intro_h2"]}</h2>{intro}<h3>{t["list_h3"]}</h3><ul>{liste}</ul>{outro}</div>{par(r, *t["par"])}</div></section>
-<section class="seksjon lys"><div class="ramme"><h2>Slik foregår jobben</h2><ol class="steg">{steg}</ol></div></section>
+{plan}<section class="seksjon lys"><div class="ramme"><h2>Slik foregår jobben</h2><ol class="steg">{steg}</ol></div></section>
 {galleri}
 {prosjektrad(r, t["prosjekter"])}
 <section class="seksjon"><div class="ramme smal"><h2>Spørsmål og svar</h2><div class="faq">{faq}</div></div></section>
@@ -302,6 +321,7 @@ def prosjektoversikt():
     skriv("prosjekter/", "Prosjekter: bad, tak og oppussing i Trondheim | Heimdal Bygg",
           "Se prosjekter fra Heimdal Bygg: nye bad, kjøkken, kjeller, tak og ombygging, med bilder fra før, underveis og etter.", f'''{brod(r, ledd)}
 <section class="sidetopp"><div class="ramme"><div class="apning apning--side"><h1>Prosjekter</h1><p>Et utvalg av jobbene våre. Der vi har bilder underveis, ser du også hva som ligger bak flisene.</p></div>
+<div class="filter" role="group" aria-label="Vis prosjekter" hidden>{"".join(f'<button type="button" data-vis="{k}" aria-pressed="{"false" if k else "true"}">{n}</button>' for k, n in FILTER)}</div>
 {prosjektkort(r, [p["slug"] for p in PROSJEKTER])}</div></section>
 <section class="seksjon seksjon--tett"><div class="ramme"><h2>Flere jobber vi har gjort</h2>{bilder(r, FLERE)}</div></section>{cta()}''', ld(smuler(ledd)))
 
@@ -316,6 +336,7 @@ def om_oss():
 <p>Vi jobber for både privatpersoner og større entreprenører. På rør og elektro bruker vi faste samarbeidspartnere, så vi kan ta totalansvaret til avtalt pris og avtalt tid.</p></div>{par(r, "varebil", "stalbjelke")}</div></section>
 <section class="seksjon lys"><div class="ramme smal"><h2>Kort om Heimdal Bygg</h2><dl class="fakta">{"".join(f"<div><dt>{a}</dt><dd>{c}</dd></div>" for a, c in FAKTA)}</dl></div></section>
 <section class="seksjon"><div class="ramme"><h2>Trygghet i jobben</h2><dl class="liste">{"".join(f"<div><dt>{a}</dt><dd>{c}</dd></div>" for a, c in KVAL)}</dl></div></section>
+{omtaler().replace('class="seksjon"', 'class="seksjon seksjon--tett"')}
 <section class="seksjon seksjon--tett"><div class="ramme"><h2>Samarbeids&shy;partnere</h2>{partnere(r)}</div></section>{cta()}''', ld(smuler(ledd)))
 
 

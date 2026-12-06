@@ -83,3 +83,16 @@ document.querySelectorAll('.sveip').forEach((rad) => {
   }, { threshold: .6 });
   vakt.observe(rad);
 });
+
+/* Prosjektfilter */
+const filter = document.querySelector('.filter');
+if (filter) {
+  filter.hidden = false;
+  const prosjekter = filter.nextElementSibling.querySelectorAll('[data-kat]');
+  filter.addEventListener('click', (e) => {
+    const valgt = e.target.closest('button');
+    if (!valgt) return;
+    filter.querySelectorAll('button').forEach((k) => k.setAttribute('aria-pressed', k === valgt));
+    prosjekter.forEach((p) => { p.hidden = Boolean(valgt.dataset.vis) && p.dataset.kat !== valgt.dataset.vis; });
+  });
+}

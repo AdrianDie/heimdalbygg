@@ -63,7 +63,7 @@ FOTO = {
 # Fakta er hentet fra Heimdal Byggs egne Instagram-innlegg der det finnes.
 PROSJEKTER = [
     {
-        "slug": "bad-pa-byasen", "tjeneste": "bad-og-vatrom", "name": "Totalrenovert bad på Byåsen", "sted": "Byåsen, Trondheim",
+        "slug": "bad-pa-byasen", "kat": "bad", "tjeneste": "bad-og-vatrom", "name": "Totalrenovert bad på Byåsen", "sted": "Byåsen, Trondheim",
         "title": "Totalrenovert bad på Byåsen i Trondheim | Heimdal Bygg",
         "lead": "Badet er bygget opp på nytt, med store fliser, innredning i tre og mørke detaljer.",
         "hero": None, "kort": "bad-eik-servant",
@@ -73,7 +73,7 @@ PROSJEKTER = [
         "partnere": "O.Løkken, Rørkompaniet Eft., XL-Bygg Sandmoen, Norfloor og Mal Proff",
     },
     {
-        "slug": "kjeller-etter-vannlekkasje", "tjeneste": "oppussing", "name": "Kjeller etter vannlekkasje", "sted": "Rehabilitering",
+        "slug": "kjeller-etter-vannlekkasje", "kat": "inne", "tjeneste": "oppussing", "name": "Kjeller etter vannlekkasje", "sted": "Rehabilitering",
         "title": "Kjeller bygget opp igjen etter vannlekkasje | Heimdal Bygg",
         "lead": "Polygon rev og tørket ut kjelleren. Deretter bygget vi den opp igjen.",
         "hero": None, "kort": "kjeller-stue",
@@ -84,7 +84,7 @@ PROSJEKTER = [
         "partnere": "O.Løkken og XL-Bygg Sandmoen",
     },
     {
-        "slug": "bad-i-eldre-bolig", "tjeneste": "bad-og-vatrom", "name": "Nytt bad i eldre bolig", "sted": "Bad og våtrom",
+        "slug": "bad-i-eldre-bolig", "kat": "bad", "tjeneste": "bad-og-vatrom", "name": "Nytt bad i eldre bolig", "sted": "Bad og våtrom",
         "title": "Nytt bad i eldre bolig, før og etter | Heimdal Bygg",
         "lead": "Her startet vi med åpent gulv og bare vegger. Videoen viser jobben fra før til etter.",
         "hero": None, "kort": "eldre-ferdig", "video": "eldre-bad.mp4",
@@ -95,14 +95,14 @@ PROSJEKTER = [
         "partnere": "O.Løkken, Norfloor, XL-Bygg Sandmoen og H Granbo VVS",
     },
     {
-        "slug": "tak-dorer-og-inngangsparti", "tjeneste": "tilbygg-og-pabygg", "name": "Tak, dører og inngangsparti", "sted": "Trondheim",
+        "slug": "tak-dorer-og-inngangsparti", "kat": "ute", "tjeneste": "tilbygg-og-pabygg", "name": "Tak, dører og inngangsparti", "sted": "Trondheim",
         "title": "Nytt tak, dører og inngangsparti i Trondheim | Heimdal Bygg",
         "lead": "Først nytt tak og nye dører. Deretter et overbygd inngangsparti med trapp og rekkverk i tre.",
         "hero": None, "kort": "tak-inngang",
         "deler": [("", "", ["tak-inngang", "inngang-front", "inngang-trapp"])],
     },
     {
-        "slug": "rehabilitert-gavl", "tjeneste": "tilbygg-og-pabygg", "name": "Rehabilitert gavl", "sted": "Fasade",
+        "slug": "rehabilitert-gavl", "kat": "ute", "tjeneste": "tilbygg-og-pabygg", "name": "Rehabilitert gavl", "sted": "Fasade",
         "title": "Rehabilitering av gavl med råteskader | Heimdal Bygg",
         "lead": "Panelet hadde råteskader, og veggen slapp inn luft.",
         "hero": None, "kort": "gavl", "ved_siden": "gavl",
@@ -110,14 +110,14 @@ PROSJEKTER = [
         "deler": [],
     },
     {
-        "slug": "nytt-tak", "tjeneste": "tilbygg-og-pabygg", "name": "Nytt tak på enebolig", "sted": "Tak",
+        "slug": "nytt-tak", "kat": "ute", "tjeneste": "tilbygg-og-pabygg", "name": "Nytt tak på enebolig", "sted": "Tak",
         "title": "Nytt tak på enebolig, med undertak | Heimdal Bygg",
         "lead": "Nytt undertak, sløyfer og lekter, tetting rundt pipa og nytt yttertak.",
         "hero": "tak-ferdig", "kort": "tak-lekter",
         "deler": [("Under taksteinen", "Undertaket holder vannet ute hvis noe kommer forbi taksteinen. Derfor må det være tett, også rundt pipa.", ["tak-lekter", "tak-pipe"])],
     },
     {
-        "slug": "lasterampe-bunnpris", "tjeneste": "tilbygg-og-pabygg", "name": "Lasterampe for Bunnpris", "sted": "Dybdahlsgården",
+        "slug": "lasterampe-bunnpris", "kat": "ute", "tjeneste": "tilbygg-og-pabygg", "name": "Lasterampe for Bunnpris", "sted": "Dybdahlsgården",
         "title": "Tak og panel over lasterampe for Bunnpris | Heimdal Bygg",
         "lead": "Vi utbedret taket og panelet utenfor lasterampen til Bunnpris på Dybdahlsgården.",
         "hero": None, "kort": "bunnpris", "ved_siden": "bunnpris",
@@ -125,35 +125,35 @@ PROSJEKTER = [
         "deler": [],
     },
     {
-        "slug": "loftsbad", "tjeneste": "bad-og-vatrom", "name": "Loftsbad med badekar", "sted": "Bad og våtrom",
+        "slug": "loftsbad", "kat": "bad", "tjeneste": "bad-og-vatrom", "name": "Loftsbad med badekar", "sted": "Bad og våtrom",
         "title": "Loftsbad med badekar under skråtak | Heimdal Bygg",
         "lead": "Badekar, dusj og bred servant, tilpasset skråtaket. Speilet er skåret etter takvinkelen.",
         "hero": None, "kort": "loft-servant",
         "deler": [("", "", ["loft-servant", "loft-badekar", "loft-dusj"])],
     },
     {
-        "slug": "glassgulv", "tjeneste": "oppussing", "name": "Glassgulv på loftet", "sted": "Ombygging",
+        "slug": "glassgulv", "kat": "inne", "tjeneste": "oppussing", "name": "Glassgulv på loftet", "sted": "Ombygging",
         "title": "Glassgulv som gir dagslys i stua | Heimdal Bygg",
         "lead": "Glassfelt i gulvet slipper lyset fra takvinduene ned i stua under.",
         "hero": None, "kort": "glassgulv-oppe",
         "deler": [("", "", ["glassgulv-oppe", "glassgulv-nede"])],
     },
     {
-        "slug": "kjokken", "tjeneste": "oppussing", "name": "Kjøkken med mørk benkeplate", "sted": "Kjøkken",
+        "slug": "kjokken", "kat": "inne", "tjeneste": "oppussing", "name": "Kjøkken med mørk benkeplate", "sted": "Kjøkken",
         "title": "Kjøkken med lyse fronter og mørk benkeplate | Heimdal Bygg",
         "lead": "Lyse fronter, mørk benkeplate og hvit flis over benken.",
         "hero": None, "kort": "kjokken-platetopp",
         "deler": [("", "", ["kjokken-platetopp", "kjokken-vask"])],
     },
     {
-        "slug": "bad-med-badekar", "tjeneste": "bad-og-vatrom", "name": "Bad med badekar og dusj", "sted": "Bad og våtrom",
+        "slug": "bad-med-badekar", "kat": "bad", "tjeneste": "bad-og-vatrom", "name": "Bad med badekar og dusj", "sted": "Bad og våtrom",
         "title": "Bad med frittstående badekar og dusj | Heimdal Bygg",
         "lead": "Frittstående badekar under vinduet, med dusjen ved siden av.",
         "hero": "badekar-1", "kort": "badekar-2",
         "deler": [("", "", ["badekar-2"])],
     },
     {
-        "slug": "bad-med-kobber", "tjeneste": "bad-og-vatrom", "name": "Bad med detaljer i kobber", "sted": "Bad og våtrom",
+        "slug": "bad-med-kobber", "kat": "bad", "tjeneste": "bad-og-vatrom", "name": "Bad med detaljer i kobber", "sted": "Bad og våtrom",
         "title": "Bad med dobbel servant og detaljer i kobber | Heimdal Bygg",
         "lead": "Dobbel servant, to runde speil og armatur i kobber mot grå flis.",
         "hero": "speil-servant", "kort": "speil-servant",
@@ -163,6 +163,17 @@ PROSJEKTER = [
 ]
 
 FLERE = ["bad-terrazzo", "trapp-led", "kjokken-lyst", "gang-garderobe", "bad-walkin", "gang-tegl", "stue-apen", "bad-messing"]
+
+# Korte, ordrette utdrag fra Google. Tall og utdrag sjekket 6. desember 2026. Oppdater begge samtidig.
+VURDERING = ("5,0", 21)
+OMTALER = [
+    ("De utførte førsteklasses arbeid på hele jobben, og er veldig sterke på flislegging", "Øystein H.", "Oppussing"),
+    ("Strøkent arbeid utført med støping av golv, membran og flislegging på et bad", "Jomar L.", "Bad"),
+    ("Alt ble utført til riktig tid og til god pris.", "Chris H.", ""),
+    ("Superfornøyd med oppussingen av vår leilighet!", "Leo O.", "Leilighet"),
+    ("effektive, løsningsorienterte og svært kompetente", "Kristin R. H.", "Totalrenovering av hus"),
+    ("Særdeles høy kvalitet på utført arbeid", "Johan V.", "To bad"),
+]
 
 PARTNERE = [
     ("olokken.png", "O.Løkken", "Elektro", 380, 103),
@@ -177,6 +188,12 @@ PARTNERE = [
 TJENESTER = [
     {
         "slug": "bad-og-vatrom",
+        "plan": ("Planlegger du nytt bad?", "Tenk gjennom dette før vi snakkes, så blir tilbudet mer presist.", [
+            ("Hvem skal bruke badet?", "Småbarn, eldre og mange i huset gir ulike behov for plass, høyder og oppbevaring."),
+            ("Skal noe flyttes?", "Å flytte toalett, dusj eller sluk gir mer arbeid med rør og gulv enn å beholde plasseringen."),
+            ("Dusj, badekar eller begge?", "Valget styrer hvor det er plass til servant, toalett og vaskemaskin."),
+            ("Lys, strøm og ventilasjon", "Bestem tidlig hvor du vil ha speil med lys, stikkontakter og nisjer. De bygges inn før flisene legges."),
+        ]),
         "card": "Komplett oppussing av bad som BVN-godkjent våtromsbedrift, med faste partnere på rør og elektro.",
         "name": "Bad og våtrom",
         "title": "Oppussing av bad i Trondheim | BVN-godkjent | Heimdal Bygg",
