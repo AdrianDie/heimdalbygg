@@ -8,6 +8,8 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
+  // Gjelder når siden publiseres. Ved test: overstyr med --var MOTTAKER:din@adresse
+  "vars": { "MOTTAKER": "stavelie@heimdalbygg.no" },
   "send_email": [{ "name": "EMAIL" }],
   "ratelimits": [{ "name": "GRENSE", "namespace_id": "8701", "simple": { "limit": 5, "period": 60 } }],
   "observability": { "enabled": true }

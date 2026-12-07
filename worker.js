@@ -40,7 +40,7 @@ export default {
     try {
       await env.EMAIL.send({
         from: { email: 'nettside@heimdalbygg.no', name: 'Heimdal Bygg nettside' },
-        to: env.MOTTAKER, // settes med --var ved opplasting
+        to: env.MOTTAKER, // settes i wrangler.jsonc
         subject: `Forespørsel fra ${navn}`,
         text: `Navn: ${navn}\nTelefon: ${telefon}\n\n${jobb}\n\nBilder: ${bilder.length}\n\nSendt fra skjemaet på heimdalbygg.no. Ring kunden, denne e-posten kan ikke besvares.`,
         attachments: filer.map((content, i) => {
