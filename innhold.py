@@ -66,7 +66,7 @@ FOTO = {
 # Fakta er hentet fra Heimdal Byggs egne Instagram-innlegg der det finnes.
 PROSJEKTER = [
     {
-        "slug": "bad-pa-byasen", "kat": "bad", "tjeneste": "bad-og-vatrom", "name": "Totalrenovert bad på Byåsen", "sted": "Byåsen, Trondheim",
+        "slug": "bad-pa-byasen", "kat": "bad", "tjeneste": "bad-og-vatrom", "name": "Totalrenovert bad på Byåsen", "sted": "Bad og våtrom, Byåsen",
         "title": "Totalrenovert bad på Byåsen i Trondheim | Heimdal Bygg",
         "lead": "Badet er bygget opp på nytt, med store fliser, innredning i tre og mørke detaljer.",
         "hero": None, "kort": "bad-eik-servant",
@@ -98,7 +98,7 @@ PROSJEKTER = [
         "partnere": "O.Løkken, Norfloor, XL-Bygg Sandmoen og H Granbo VVS",
     },
     {
-        "slug": "tak-dorer-og-inngangsparti", "kat": "ute", "tjeneste": "tilbygg-og-pabygg", "name": "Tak, dører og inngangsparti", "sted": "Trondheim",
+        "slug": "tak-dorer-og-inngangsparti", "kat": "ute", "tjeneste": "tilbygg-og-pabygg", "name": "Tak, dører og inngangsparti", "sted": "Tak og inngang, Trondheim",
         "title": "Nytt tak, dører og inngangsparti i Trondheim | Heimdal Bygg",
         "lead": "Først nytt tak og nye dører. Deretter et overbygd inngangsparti med trapp og rekkverk i tre.",
         "hero": None, "kort": "tak-inngang",
@@ -120,7 +120,7 @@ PROSJEKTER = [
         "deler": [("Under taksteinen", "Undertaket holder vannet ute hvis noe kommer forbi taksteinen. Derfor må det være tett, også rundt pipa.", ["tak-lekter", "tak-pipe"])],
     },
     {
-        "slug": "lasterampe-bunnpris", "kat": "ute", "tjeneste": "tilbygg-og-pabygg", "name": "Lasterampe for Bunnpris", "sted": "Dybdahlsgården",
+        "slug": "lasterampe-bunnpris", "kat": "ute", "tjeneste": "tilbygg-og-pabygg", "name": "Lasterampe for Bunnpris", "sted": "Tak og panel, Dybdahlsgården",
         "title": "Tak og panel over lasterampe for Bunnpris | Heimdal Bygg",
         "lead": "Vi utbedret taket og panelet utenfor lasterampen til Bunnpris på Dybdahlsgården.",
         "hero": None, "kort": "bunnpris", "ved_siden": "bunnpris",

@@ -85,7 +85,7 @@ def prosjektkort(r, slugs, cls="teasere teasere--rolig"):
 
 def prosjektrad(r, slugs, tittel="Prosjekter"):
     return (f'<section class="seksjon natt"><div class="ramme"><div class="rad"><h2>{tittel}</h2>'
-            f'<a class="mer" href="{r}prosjekter/">Se alle {len(PROSJEKTER)}<span class="pil">{ikon("pil")}</span></a></div>{prosjektkort(r, slugs, "sveip")}</div></section>')
+            f'<a class="mer" href="{r}prosjekter/">Se alle {len(PROSJEKTER)} prosjekter<span class="pil">{ikon("pil")}</span></a></div>{prosjektkort(r, slugs, "sveip")}</div></section>')
 
 
 TFOTO = {"bad-og-vatrom": "bad-terrazzo", "tilbygg-og-pabygg": "inngang-trapp", "vinduer-og-dorer": "tak-inngang", "oppussing": "trapp-led"}
