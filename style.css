@@ -213,6 +213,9 @@ button { font: inherit; color: inherit; }
 .foretter figure + figure figcaption { background: var(--gul); color: #14202e; }
 .film { width: min(100%, 380px); aspect-ratio: 9 / 16; margin-inline: auto; background: #000; object-fit: cover; }
 .par { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; align-items: end; }
+.partekst { margin-top: 16px; font-size: 15px; }
+.partekst a { color: var(--bla); text-underline-offset: 3px; }
+.teaser small:first-of-type:not(:last-of-type) { font-weight: 600; }
 .par img { width: 100%; object-fit: cover; }
 .par__stor { aspect-ratio: 4 / 5; }
 .par__liten { aspect-ratio: 3 / 4; }

@@ -69,8 +69,8 @@ def bilder(r, navn):
         f'<button type="button" class="bilde" data-full="{r}assets/foto/{n}.webp">{img(r, n, sizes)}</button>' for n in navn) + "</div>"
 
 
-def linje(navn, under=""):
-    return f'<span class="teaser__linje"><span><strong>{navn}</strong>{f"<small>{under}</small>" if under else ""}</span><span class="pil">{ikon("pil")}</span></span>'
+def linje(navn, under="", gjort=""):
+    return f'<span class="teaser__linje"><span><strong>{navn}</strong>{f"<small>{under}</small>" if under else ""}{f"<small>{gjort}</small>" if gjort else ""}</span><span class="pil">{ikon("pil")}</span></span>'
 
 
 FILTER = [("", "Alle"), ("bad", "Bad"), ("ute", "Tak og fasade"), ("inne", "Innvendig")]
@@ -79,7 +79,7 @@ FILTER = [("", "Alle"), ("bad", "Bad"), ("ute", "Tak og fasade"), ("inne", "Innv
 def prosjektkort(r, slugs, cls="teasere teasere--rolig"):
     sizes = "(max-width: 699px) 76vw, 30vw" if "sveip" in cls else "(max-width: 699px) 45vw, 23vw"
     return f'<div class="{cls}">' + "".join(
-        f'<a class="teaser" data-kat="{p["kat"]}" href="{r}prosjekter/{p["slug"]}/"><span class="teaser__foto">{img(r, p["kort"], sizes, alt="")}</span>{linje(p["name"], p["sted"])}</a>'
+        f'<a class="teaser" data-kat="{p["kat"]}" href="{r}prosjekter/{p["slug"]}/"><span class="teaser__foto">{img(r, p["kort"], sizes, alt="")}</span>{linje(p["name"], p["sted"], p["gjort"])}</a>'
         for p in (PRO[s] for s in slugs)) + "</div>"
 
 
@@ -288,7 +288,7 @@ def tjeneste(t):
     galleri = f'<section class="seksjon"><div class="ramme"><h2>Bilder fra jobber</h2>{bilder(r, t["galleri"])}</div></section>' if t["galleri"] else ""
     skriv(sti, t["title"], t["description"], f'''{helt(r, t["hero"], t["h1"], t["lead"], '<a class="knapp knapp--lys" href="../kontakt/">Få et tilbud' + ikon("pil") + '</a>')}
 {brod(r, ledd)}
-<section class="sidetopp"><div class="ramme delt"><div class="tekst"><h2>{t["intro_h2"]}</h2>{intro}<h3>{t["list_h3"]}</h3><ul>{liste}</ul>{outro}</div>{par(r, *t["par"])}</div></section>
+<section class="sidetopp"><div class="ramme delt"><div class="tekst"><h2>{t["intro_h2"]}</h2>{intro}<h3>{t["list_h3"]}</h3><ul>{liste}</ul>{outro}</div><figure>{par(r, *t["par"])}{f"<figcaption class={chr(34)}partekst{chr(34)}>{t["partekst"]}</figcaption>" if t.get("partekst") else ""}</figure></div></section>
 {plan}<section class="seksjon lys"><div class="ramme"><h2>Slik foregår jobben</h2>{steg(t["steg"])}<div class="knapper"><a class="knapp knapp--bla" href="../kontakt/">Få et tilbud{ikon("pil")}</a></div></div></section>
 {galleri}
 {prosjektrad(r, t["prosjekter"])}
