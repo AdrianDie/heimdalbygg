@@ -368,7 +368,7 @@ def kontakt():
 <label>Navn<input name="navn" autocomplete="name" maxlength="100" required></label>
 <label>Telefon<input name="telefon" type="tel" autocomplete="tel" maxlength="30" pattern="[+0-9 ]{{8,}}" title="Skriv telefonnummeret med minst åtte siffer" required></label>
 <label>Hva vil du ha gjort?<textarea name="jobb" rows="5" maxlength="4000" aria-describedby="jobbhjelp" required></textarea></label><small id="jobbhjelp">Skriv gjerne hvor det er, omtrent hvor stort det er og når du vil starte.</small>
-<label>Bilder (valgfritt)<input name="bilder" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple aria-describedby="bildehjelp"></label><small id="bildehjelp">Opptil fem bilder av hvordan det ser ut i dag.</small>
+<label>Bilder (valgfritt)<input name="bilder" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="bildehjelp"></label><small id="bildehjelp">Opptil fem bilder av hvordan det ser ut i dag.</small>
 <label class="skjema__felle" aria-hidden="true">Nettsted<input name="nettsted" tabindex="-1" autocomplete="off"></label>
 <button class="knapp knapp--bla">Send forespørsel</button>
 <p class="skjema__svar" role="status"></p>

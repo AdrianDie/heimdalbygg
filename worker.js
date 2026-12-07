@@ -1,5 +1,13 @@
 // Tar imot skjemaet på /kontakt/ og sender det som e-post. Alt annet er vanlige filer.
-const TYPER = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'];
+// Filtypen leses fra selve innholdet. Filnavnet og typen avsenderen oppgir kan forfalskes, og brukes ikke.
+const bildetype = (buffer) => {
+  const b = new Uint8Array(buffer);
+  const har = (start, ...bytes) => bytes.every((x, i) => b[start + i] === x);
+  if (har(0, 0xff, 0xd8, 0xff)) return 'jpg';
+  if (har(0, 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)) return 'png';
+  if (har(0, 0x52, 0x49, 0x46, 0x46) && har(8, 0x57, 0x45, 0x42, 0x50)) return 'webp';
+  return null;
+};
 const MAKS = 15 * 1024 * 1024;
 const svar = (tekst, status = 200) => new Response(tekst, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
 
@@ -24,8 +32,10 @@ export default {
     if (!navn || !jobb || telefon.replace(/\D/g, '').length < 8) return svar('Fyll ut navn, telefonnummer og hva du vil ha gjort.', 400);
 
     const bilder = data.getAll('bilder').filter((b) => typeof b !== 'string' && b.size);
-    if (bilder.length > 5 || bilder.some((b) => !TYPER.includes(b.type))) return svar('Du kan legge ved opptil fem bilder.', 400);
+    if (bilder.length > 5) return svar('Du kan legge ved opptil fem bilder.', 400);
     if (bilder.reduce((sum, b) => sum + b.size, 0) > MAKS) return svar('Bildene er for store. Prøv med færre bilder.', 413);
+    const filer = await Promise.all(bilder.map((b) => b.arrayBuffer()));
+    if (!filer.every(bildetype)) return svar('Du kan bare legge ved bilder (JPG, PNG eller WebP).', 415);
 
     try {
       await env.EMAIL.send({
@@ -33,9 +43,10 @@ export default {
         to: env.MOTTAKER, // settes med --var ved opplasting
         subject: `Forespørsel fra ${navn}`,
         text: `Navn: ${navn}\nTelefon: ${telefon}\n\n${jobb}\n\nBilder: ${bilder.length}\n\nSendt fra skjemaet på heimdalbygg.no. Ring kunden, denne e-posten kan ikke besvares.`,
-        attachments: await Promise.all(bilder.map(async (b, i) => ({
-          content: await b.arrayBuffer(), filename: `bilde-${i + 1}.${b.type.split('/')[1].replace('jpeg', 'jpg')}`, type: b.type, disposition: 'attachment',
-        }))),
+        attachments: filer.map((content, i) => {
+          const type = bildetype(content);
+          return { content, filename: `bilde-${i + 1}.${type}`, type: `image/${type.replace('jpg', 'jpeg')}`, disposition: 'attachment' };
+        }),
       });
     } catch (e) {
       console.error('Skjemaet ble ikke sendt', e.code, e.message);
