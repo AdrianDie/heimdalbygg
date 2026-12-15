@@ -8,6 +8,12 @@ const bildetype = (buffer) => {
   if (har(0, 0x52, 0x49, 0x46, 0x46) && har(8, 0x57, 0x45, 0x42, 0x50)) return 'webp';
   return null;
 };
+// Samme valg som i skjemaet (TYPER, BUDSJETT og OPPSTART i build.py). Alt annet avvises.
+const VALG = {
+  type: ['Bad og våtrom', 'Tilbygg og påbygg', 'Vinduer og dører', 'Oppussing', 'Annet'],
+  budsjett: ['Vet ikke ennå', 'Under 50 000 kr', '50 000–200 000 kr', '200 000–400 000 kr', 'Over 400 000 kr'],
+  oppstart: ['Så snart som mulig', 'Innen tre måneder', 'Om tre til seks måneder', 'Senere'],
+};
 const MAKS = 15 * 1024 * 1024;
 const svar = (tekst, status = 200) => new Response(tekst, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
 
@@ -29,6 +35,10 @@ export default {
     const navn = felt('navn', 100).replace(/\s+/g, ' ');
     const telefon = felt('telefon', 30).replace(/\s+/g, ' ');
     const jobb = felt('jobb', 4000);
+    const type = felt('type', 40);
+    const budsjett = felt('budsjett', 40);
+    const oppstart = felt('oppstart', 40);
+    if (!VALG.type.includes(type) || !VALG.budsjett.includes(budsjett) || !VALG.oppstart.includes(oppstart)) return svar('Velg type jobb, budsjett og oppstart.', 400);
     if (!navn || !jobb || telefon.replace(/\D/g, '').length < 8) return svar('Fyll ut navn, telefonnummer og hva du vil ha gjort.', 400);
 
     const bilder = data.getAll('bilder').filter((b) => typeof b !== 'string' && b.size);
@@ -41,8 +51,8 @@ export default {
       await env.EMAIL.send({
         from: { email: 'nettside@heimdalbygg.no', name: 'Heimdal Bygg nettside' },
         to: env.MOTTAKER, // settes i wrangler.jsonc
-        subject: `Forespørsel fra ${navn}`,
-        text: `Navn: ${navn}\nTelefon: ${telefon}\n\n${jobb}\n\nBilder: ${bilder.length}\n\nSendt fra skjemaet på heimdalbygg.no. Ring kunden, denne e-posten kan ikke besvares.`,
+        subject: `${type} | ${budsjett} | ${oppstart} | ${navn}`,
+        text: `Navn: ${navn}\nTelefon: ${telefon}\nType jobb: ${type}\nBudsjett: ${budsjett}\nOppstart: ${oppstart}\n\n${jobb}\n\nBilder: ${bilder.length}\n\nSendt fra skjemaet på heimdalbygg.no. Ring kunden, denne e-posten kan ikke besvares.`,
         attachments: filer.map((content, i) => {
           const type = bildetype(content);
           return { content, filename: `bilde-${i + 1}.${type}`, type: `image/${type.replace('jpg', 'jpeg')}`, disposition: 'attachment' };

@@ -26,6 +26,10 @@ STJERNER = '<svg class="stjerner" viewBox="0 0 120 24" aria-hidden="true">' + ""
     f'<path transform="translate({i * 24})" d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/>' for i in range(5)) + "</svg>"
 EPOST = "mailto:stavelie@heimdalbygg.no?subject=" + quote("Forespørsel om tilbud") + "&amp;body=" + quote(
     "Hei!\r\n\r\nHva skal gjøres: \r\nSted: \r\nOmtrentlig størrelse: \r\nØnsket oppstart: \r\n\r\nNavn: \r\nTelefon: \r\n\r\n(Legg gjerne ved bilder)")
+# Valgene i skjemaet. Beløpene er eksempler: Eirik bør bestemme grensene.
+TYPER = ["Bad og våtrom", "Tilbygg og påbygg", "Vinduer og dører", "Oppussing", "Annet"]
+BUDSJETT = ["Vet ikke ennå", "Under 50 000 kr", "50 000–200 000 kr", "200 000–400 000 kr", "Over 400 000 kr"]
+OPPSTART = ["Så snart som mulig", "Innen tre måneder", "Om tre til seks måneder", "Senere"]
 FAKTA = [
     ("Etablert", "2012"), ("Ansatte", "Tre håndverkere"), ("Fag", "Tømrer- og murerarbeid"),
     ("Område", "Trondheim og omegn"), ("Godkjenning", "Godkjent våtromsbedrift (BVN)"),
@@ -127,16 +131,9 @@ def omtaler():
 {omtalekort()}</div></section>'''
 
 
-def folk():
-    def rad(lenke, ik, stor, liten):
-        return f'<a href="{lenke}"><span class="pil">{ikon(ik)}</span><span><strong>{stor}</strong><small>{liten}</small></span></a>'
-    return ('<div class="folk">' + rad("tel:+4741449843", "tlf", "414 49 843", "Håkon Stavelie") + rad("tel:+4792431505", "tlf", "924 31 505", "Eirik Stavelie")
-            + rad(EPOST, "post", "stavelie@heimdalbygg.no", "Legg gjerne ved bilder") + "</div>")
-
-
-def cta(r, tittel="Vil du ha et tilbud?"):
+def cta(r, tittel="Planlegger du et prosjekt?"):
     return f'''<section class="cta"><div class="ramme"><div><h2>{tittel}</h2>
-<p class="stor">Fortell kort hva du vil ha gjort, og legg gjerne ved bilder. Tilbudet er uforpliktende.</p><div class="knapper"><a class="knapp knapp--lys" href="{r}kontakt/">Fyll ut skjemaet{ikon("pil")}</a></div></div>{folk()}</div></section>'''
+<p class="stor">Send en forespørsel med bilder, budsjett og når du vil starte. Vi går gjennom alle forespørslene.</p></div><div class="knapper"><a class="knapp knapp--lys" href="{r}kontakt/">Send forespørsel{ikon("pil")}</a></div></div></section>'''
 
 
 def helt(r, foto, h1, tekst, knapper, side=True):
@@ -230,12 +227,11 @@ def skriv(sti, title, desc, body, data=""):
 <a class="hode__logo" href="{hjem}"><img src="{r}assets/logo-bla.png" width="400" height="406" alt="Heimdal Bygg, til forsiden"></a>
 <a class="merke" href="{hjem}" aria-label="Heimdal Bygg, til forsiden"><span><img src="{r}assets/merke-bla.png" width="399" height="332" alt=""><img src="{r}assets/merke-hvit.png" width="399" height="332" alt=""></span>Heimdal Bygg</a>
 <nav class="hode__nav" aria-label="Hovedmeny"><div class="ned{" ned--her" if sti[:-1] in TFOTO else ""}"><button type="button" aria-expanded="false" aria-controls="tjenestemeny">Tjenester{ikon("ned")}</button><div class="ned__flate" id="tjenestemeny">{sub}</div></div>{meny}</nav>
-<a class="knapp knapp--bla hode__cta" href="{r}kontakt/">Få et tilbud</a>
-<a class="ring" href="tel:+4741449843" aria-label="Ring Heimdal Bygg på 414 49 843">{ikon("tlf")}</a>
+<a class="knapp knapp--bla hode__cta" href="{r}kontakt/">Send forespørsel</a>
 <button type="button" class="menyknapp" aria-expanded="false" aria-controls="mobilmeny" aria-label="Meny"><i></i></button>
 </div>
 <nav class="mobilmeny" id="mobilmeny" aria-label="Mobilmeny" inert><div class="mobilmeny__lenker"><p>Tjenester</p><div class="mobilmeny__sub">{sub}</div>{meny}</div>
-<div class="mobilmeny__bunn"><a class="knapp knapp--lys" href="{r}kontakt/">Få et tilbud{ikon("pil")}</a><a href="tel:+4741449843">{ikon("tlf")}414 49 843</a></div></nav>
+<div class="mobilmeny__bunn"><a class="knapp knapp--lys" href="{r}kontakt/">Send forespørsel{ikon("pil")}</a></div></nav>
 </header>
 <main id="innhold">
 {body}
@@ -260,18 +256,17 @@ def skriv(sti, title, desc, body, data=""):
 def forside():
     skriv("", "Heimdal Bygg AS | Tømrer og oppussing i Trondheim",
           "Heimdal Bygg pusser opp bad, kjøkken og hele boliger i Trondheim. Tømrer- og murerarbeid, tilbygg, vinduer og dører. Godkjent våtromsbedrift, etablert 2012.",
-          f'''{helt("", "eldre-ferdig", "Tømrer og oppussing i&nbsp;Trondheim", "Vi er tre håndverkere som tar totalansvaret for bad, kjøkken, hele boliger, tilbygg og tak. Til avtalt pris og avtalt tid.", '<a class="knapp knapp--lys" href="kontakt/">Få et tilbud' + ikon("pil") + '</a><a class="knapp knapp--stille" href="prosjekter/">Se prosjekter</a></div><div class="helt__google"><a href="#anmeldelser">' + STJERNER + f'<span>{VURDERING[0]} av 5 på Google, {VURDERING[1]} anmeldelser</span></a>', side=False)}
+          f'''{helt("", "eldre-ferdig", "Tømrer og oppussing i&nbsp;Trondheim", "Vi er tre håndverkere som tar totalansvaret for bad, kjøkken, hele boliger, tilbygg og tak. Til avtalt pris og avtalt tid.", '<a class="knapp knapp--lys" href="prosjekter/">Se prosjekter' + ikon("pil") + '</a><a class="knapp knapp--stille" href="kontakt/">Send forespørsel</a></div><div class="helt__google"><a href="#anmeldelser">' + STJERNER + f'<span>{VURDERING[0]} av 5 på Google, {VURDERING[1]} anmeldelser</span></a>', side=False)}
 <section class="trygt" aria-label="Trygghet"><ul class="ramme"><li><a href="{FFV}" target="_blank" rel="noopener">Godkjent våtromsbedrift</a><span>Bad etter våtromsnormen (BVN)</span></li><li><strong>Dokumentert i Boligmappa</strong><span>Både arbeid og produkter</span></li><li><strong>Etablert i 2012</strong><span>Samme gjeng i over ti år</span></li></ul></section>
 <section class="seksjon" id="tjenester"><div class="ramme"><div class="apning"><h2>Hva skal du ha gjort?</h2><p>Vi gjør tømrer- og murerarbeidet selv, for både privatpersoner og entreprenører.</p></div>{tjenestekort("")}</div></section>
-{prosjektrad("", ["bad-pa-byasen", "rehabilitert-gavl", "loftsbad", "kjokken", "nytt-tak", "glassgulv"])}
+{prosjektrad("", ["bad-pa-byasen", "rehabilitert-gavl", "loftsbad"])}
 {omtaler()}
 <section class="seksjon lys"><div class="ramme delt"><div class="tekst"><h2>Fra vannlekkasje til ny kjeller</h2><p class="stor">Etter en vannlekkasje måtte denne kjelleren bygges opp igjen. Vi avrettet gulvene, la ny laminat og monterte lister og terskler.</p><p><a class="knapp knapp--bla" href="prosjekter/kjeller-etter-vannlekkasje/" style="color:#fff">Se hele prosjektet</a></p></div>
 {foretter("", [("kjeller-for-1", "kjeller-etter-1")]).replace('class="foretter"', 'class="foretter foretter--en"')}</div></section>
 <section class="seksjon"><div class="ramme"><div class="apning"><h2>Én kontaktperson for hele jobben</h2><p>Du får ett tilbud og én å ringe til, også når flere fag er involvert.</p></div>
-{steg(STEG)}<div class="knapper"><a class="knapp knapp--bla" href="kontakt/">Få et tilbud{ikon("pil")}</a></div>
+{steg(STEG)}
 <h3 class="partnertittel">Samarbeidspartnere</h3>{partnere("")}</div></section>
-{faq(FAQ).replace('class="seksjon"', 'class="seksjon lys"')}
-{cta("")}''', ld(BEDRIFT, faq_ld(FAQ), {"@type": "WebSite", "@id": BASE + "#nettsted", "url": BASE, "name": "Heimdal Bygg", "inLanguage": "nb-NO", "publisher": {"@id": BASE + "#bedrift"}}))
+{cta("")}''', ld(BEDRIFT, {"@type": "WebSite", "@id": BASE + "#nettsted", "url": BASE, "name": "Heimdal Bygg", "inLanguage": "nb-NO", "publisher": {"@id": BASE + "#bedrift"}}))
 
 
 def tjeneste(t):
@@ -286,13 +281,13 @@ def tjeneste(t):
         h, ingress, punkt = t["plan"]
         plan = f'<section class="seksjon seksjon--tett"><div class="ramme"><div class="apning"><h2>{h}</h2><p>{ingress}</p></div><dl class="liste liste--4">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in punkt)}</dl></div></section>'
     galleri = f'<section class="seksjon"><div class="ramme"><h2>Bilder fra jobber</h2>{bilder(r, t["galleri"])}</div></section>' if t["galleri"] else ""
-    skriv(sti, t["title"], t["description"], f'''{helt(r, t["hero"], t["h1"], t["lead"], '<a class="knapp knapp--lys" href="../kontakt/">Få et tilbud' + ikon("pil") + '</a>')}
+    skriv(sti, t["title"], t["description"], f'''{helt(r, t["hero"], t["h1"], t["lead"], '<a class="knapp knapp--lys" href="../kontakt/">Send forespørsel' + ikon("pil") + '</a>')}
 {brod(r, ledd)}
 <section class="sidetopp"><div class="ramme delt"><div class="tekst"><h2>{t["intro_h2"]}</h2>{intro}<h3>{t["list_h3"]}</h3><ul>{liste}</ul>{outro}</div><figure>{par(r, *t["par"])}{f"<figcaption class={chr(34)}partekst{chr(34)}>{t["partekst"]}</figcaption>" if t.get("partekst") else ""}</figure></div></section>
-{plan}<section class="seksjon lys"><div class="ramme"><h2>Slik foregår jobben</h2>{steg(t["steg"])}<div class="knapper"><a class="knapp knapp--bla" href="../kontakt/">Få et tilbud{ikon("pil")}</a></div></div></section>
+{plan}<section class="seksjon lys"><div class="ramme"><h2>Slik foregår jobben</h2>{steg(t["steg"])}</div></section>
 {galleri}
 {prosjektrad(r, t["prosjekter"])}
-{sagt}{faq(t["faq"]).replace('class="seksjon"', 'class="seksjon lys"')}
+{faq(t["faq"]).replace('class="seksjon"', 'class="seksjon lys"')}
 <section class="seksjon seksjon--tett"><div class="ramme"><h2>Andre tjenester</h2>{tjenestekort(r, t["slug"])}</div></section>
 {cta(r)}''',
           ld({"@type": "Service", "name": t["name"], "serviceType": t["name"], "description": t["description"], "url": BASE + sti, "areaServed": {"@type": "City", "name": "Trondheim"},
@@ -362,18 +357,22 @@ def om_oss():
 def kontakt():
     r, ledd = "../", [("Kontakt", "kontakt/")]
     skriv("kontakt/", "Kontakt Heimdal Bygg | Få tilbud på oppussing i Trondheim",
-          "Ring Håkon på 414 49 843 eller Eirik på 924 31 505, eller send e-post til stavelie@heimdalbygg.no. Heimdal Bygg, Industriveien 39c, 7080 Heimdal.", f'''{brod(r, ledd)}
-<section class="sidetopp"><div class="ramme delt delt--topp"><div><h1>Få et tilbud</h1><p class="stor">Fortell kort hva du vil ha gjort. Tilbudet er uforpliktende.</p>
+          "Send en forespørsel til Heimdal Bygg med bilder, budsjett og ønsket oppstart. Industriveien 39c, 7080 Heimdal.", f'''{brod(r, ledd)}
+<section class="sidetopp"><div class="ramme delt delt--topp"><div><h1>Send en forespørsel</h1><p class="stor">Fortell hva du vil ha gjort, så tar vi kontakt. Tilbudet er uforpliktende.</p>
 <form class="skjema" action="{r}api/kontakt" method="post" enctype="multipart/form-data">
 <label>Navn<input name="navn" autocomplete="name" maxlength="100" required></label>
 <label>Telefon<input name="telefon" type="tel" autocomplete="tel" maxlength="30" pattern="[+0-9 ]{{8,}}" title="Skriv telefonnummeret med minst åtte siffer" required></label>
-<label>Hva vil du ha gjort?<textarea name="jobb" rows="5" maxlength="4000" aria-describedby="jobbhjelp" required></textarea></label><small id="jobbhjelp">Skriv gjerne hvor det er, omtrent hvor stort det er og når du vil starte.</small>
+<label>Type jobb<select name="type" required><option value="">Velg</option>{"".join(f"<option>{v}</option>" for v in TYPER)}</select></label>
+<label>Omtrentlig budsjett<select name="budsjett" required><option value="">Velg</option>{"".join(f"<option>{v}</option>" for v in BUDSJETT)}</select></label>
+<label>Ønsket oppstart<select name="oppstart" required><option value="">Velg</option>{"".join(f"<option>{v}</option>" for v in OPPSTART)}</select></label>
+<label>Hva vil du ha gjort?<textarea name="jobb" rows="5" maxlength="4000" aria-describedby="jobbhjelp" required></textarea></label><small id="jobbhjelp">Skriv gjerne hvor det er og omtrent hvor stort det er.</small>
 <label>Bilder (valgfritt)<input name="bilder" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="bildehjelp"></label><small id="bildehjelp">Opptil fem bilder av hvordan det ser ut i dag.</small>
 <label class="skjema__felle" aria-hidden="true">Nettsted<input name="nettsted" tabindex="-1" autocomplete="off"></label>
 <button class="knapp knapp--bla">Send forespørsel</button>
 <p class="skjema__svar" role="status"></p>
 <small>Heimdal Bygg bruker opplysningene til å svare på forespørselen din.</small></form></div>
-<div><h2>Eller ring oss</h2>{folk()}</div></div></section>
+<div class="tekst"><h2>Slik går det videre</h2><ul><li>Vi leser alle forespørslene</li><li>Vi tar kontakt hvis jobben passer for oss</li><li>Du får et uforpliktende tilbud</li></ul>
+<p class="haster">Haster det? Ring Håkon på <a href="tel:+4741449843">414&nbsp;49&nbsp;843</a> eller send e-post til <a href="{EPOST}">stavelie@heimdalbygg.no</a>.</p></div></div></section>
 <section class="seksjon seksjon--tett"><div class="ramme"><h2>Industriveien&nbsp;39c, Heimdal</h2><iframe class="kart" src="https://www.google.com/maps?q=Industriveien+39c%2C+7080+Heimdal&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Heimdal Bygg på kart"></iframe></div></section>''', ld(smuler(ledd)))
 
 

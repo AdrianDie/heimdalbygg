@@ -183,7 +183,7 @@ OMTALER = [
 
 # Forsiden. Kun det Heimdal Bygg allerede har sagt om seg selv: ingen priser, garantier eller befaring før Eirik har bekreftet det.
 STEG = [
-    ("Ta kontakt", "Ring oss eller send skjemaet, gjerne med noen bilder, og fortell hva du vil ha gjort."),
+    ("Ta kontakt", "Send skjemaet, gjerne med noen bilder, og fortell hva du vil ha gjort."),
     ("Få et tilbud", "Vi går gjennom ønskene dine og gir et uforpliktende tilbud."),
     ("Vi gjør jobben", "Vi gjør tømrer- og murerarbeidet selv og koordinerer rørlegger, elektriker og de andre fagene."),
     ("Ferdig og dokumentert", "Du får jobben til avtalt pris og avtalt tid, med dokumentasjon i Boligmappa."),
