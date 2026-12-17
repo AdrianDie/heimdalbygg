@@ -35,6 +35,8 @@ export default {
     const navn = felt('navn', 100).replace(/\s+/g, ' ');
     const telefon = felt('telefon', 30).replace(/\s+/g, ' ');
     const jobb = felt('jobb', 4000);
+    const epost = felt('epost', 120);
+    if (epost && !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[a-z]{2,}$/i.test(epost)) return svar('Sjekk e-postadressen.', 400);
     const type = felt('type', 40);
     const budsjett = felt('budsjett', 40);
     const oppstart = felt('oppstart', 40);
@@ -52,8 +54,9 @@ export default {
       await env.EMAIL.send({
         from: { email: 'nettside@heimdalbygg.no', name: 'Heimdal Bygg nettside' },
         to: env.MOTTAKER, // settes i wrangler.jsonc
+        ...(epost && { replyTo: { email: epost, name: navn } }),
         subject: [type, budsjett, oppstart, navn].filter(Boolean).join(' | '),
-        text: `Navn: ${navn}\nTelefon: ${telefon}\nType jobb: ${type || 'Ikke oppgitt'}\nBudsjett: ${budsjett || 'Ikke oppgitt'}\nOppstart: ${oppstart || 'Ikke oppgitt'}\n\n${jobb}\n\nBilder: ${bilder.length}\n\nSendt fra skjemaet på heimdalbygg.no. Ring kunden, denne e-posten kan ikke besvares.`,
+        text: `Navn: ${navn}\nTelefon: ${telefon}\nE-post: ${epost || 'Ikke oppgitt'}\nType jobb: ${type || 'Ikke oppgitt'}\nBudsjett: ${budsjett || 'Ikke oppgitt'}\nOppstart: ${oppstart || 'Ikke oppgitt'}\n\n${jobb}\n\nBilder: ${bilder.length}\n\nSendt fra skjemaet på heimdalbygg.no. ${epost ? 'Trykk Svar for å svare kunden på e-post.' : 'Kunden oppga ikke e-post, så ring for å svare.'}`,
         attachments: filer.map((content, i) => {
           const type = bildetype(content);
           return { content, filename: `bilde-${i + 1}.${type}`, type: `image/${type.replace('jpg', 'jpeg')}`, disposition: 'attachment' };

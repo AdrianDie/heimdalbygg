@@ -43,6 +43,7 @@
 <form class="skjema" action="../api/kontakt" method="post" enctype="multipart/form-data">
 <label>Navn<input name="navn" autocomplete="name" maxlength="100" required></label>
 <label>Telefon<input name="telefon" type="tel" autocomplete="tel" maxlength="30" pattern="[+0-9 ]{8,}" title="Skriv telefonnummeret med minst åtte siffer" required></label>
+<label>E-post (valgfritt)<input name="epost" type="email" autocomplete="email" maxlength="120"></label>
 <label>Hva vil du ha gjort?<textarea name="jobb" rows="5" maxlength="4000" aria-describedby="jobbhjelp" required></textarea></label><small id="jobbhjelp">Skriv gjerne hvor det er og omtrent hvor stort det er.</small>
 <label>Bilder (valgfritt)<input name="bilder" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="bildehjelp"></label><small id="bildehjelp">Opptil fem bilder av hvordan det ser ut i dag.</small>
 <fieldset class="skjema__valgfritt"><legend>Valgfritt, men hjelper oss å svare raskere</legend>
