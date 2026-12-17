@@ -130,7 +130,7 @@ def omtaler():
 def folk():
     def rad(lenke, ik, stor, liten):
         return f'<a href="{lenke}"><span class="pil">{ikon(ik)}</span><span><strong>{stor}</strong><small>{liten}</small></span></a>'
-    return ('<div class="folk">' + rad("tel:+4741449843", "tlf", "414 49 843", "Håkon Stavelie") + rad("tel:+4792431505", "tlf", "924 31 505", "Eirik Stavelie")
+    return ('<div class="folk">' + rad("tel:+4792431505", "tlf", "924 31 505", "Eirik Stavelie")
             + rad(EPOST, "post", "stavelie@heimdalbygg.no", "Legg gjerne ved bilder") + "</div>")
 
 
@@ -166,7 +166,7 @@ BEDRIFT = {
     "@type": "GeneralContractor", "@id": BASE + "#bedrift", "name": "Heimdal Bygg AS", "url": BASE,
     "logo": BASE + "assets/favicon.png", "image": BASE + "assets/og.jpg",
     "description": "Tømrer- og murerbedrift i Trondheim. Oppussing av bad og våtrom, tilbygg og påbygg, vinduer og dører, murerarbeid og totalentreprise. Godkjent våtromsbedrift (BVN).",
-    "telephone": "+4741449843", "email": "stavelie@heimdalbygg.no", "foundingDate": "2012-11-07", "taxID": "999136001",
+    "telephone": "+4792431505", "email": "stavelie@heimdalbygg.no", "foundingDate": "2012-11-07", "taxID": "999136001",
     "address": {"@type": "PostalAddress", "streetAddress": "Industriveien 39c", "postalCode": "7080", "addressLocality": "Heimdal", "addressRegion": "Trøndelag", "addressCountry": "NO"},
     "areaServed": {"@type": "City", "name": "Trondheim", "sameAs": "https://www.wikidata.org/wiki/Q25804"},
     "geo": {"@type": "GeoCoordinates", "latitude": 63.34665, "longitude": 10.35643},
@@ -175,7 +175,7 @@ BEDRIFT = {
     "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "Godkjent våtromsbedrift", "recognizedBy": {"@type": "Organization", "name": "Fagrådet for våtrom (FFV)", "url": "https://ffv.no/"}},
     "knowsAbout": ["Oppussing av bad", "Våtrom og membran", "Flislegging", "Tilbygg og påbygg", "Tak og undertak", "Vinduer og dører", "Oppussing av bolig", "Murerarbeid"],
     "contactPoint": [{"@type": "ContactPoint", "name": n, "telephone": t, "contactType": "customer service", "areaServed": "NO", "availableLanguage": "Norwegian"}
-                     for n, t in (("Håkon Stavelie", "+4741449843"), ("Eirik Stavelie", "+4792431505"))],
+                     for n, t in (("Eirik Stavelie", "+4792431505"),)],
     "sameAs": ["https://www.facebook.com/Heimdalbygg/", "https://www.instagram.com/heimdalbygg/"],
     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Tjenester", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t["name"], "url": BASE + t["slug"] + "/"}} for t in TJENESTER]},
@@ -231,11 +231,11 @@ def skriv(sti, title, desc, body, data=""):
 <a class="merke" href="{hjem}" aria-label="Heimdal Bygg, til forsiden"><span><img src="{r}assets/merke-bla.png" width="399" height="332" alt=""><img src="{r}assets/merke-hvit.png" width="399" height="332" alt=""></span>Heimdal Bygg</a>
 <nav class="hode__nav" aria-label="Hovedmeny"><div class="ned{" ned--her" if sti[:-1] in TFOTO else ""}"><button type="button" aria-expanded="false" aria-controls="tjenestemeny">Tjenester{ikon("ned")}</button><div class="ned__flate" id="tjenestemeny">{sub}</div></div>{meny}</nav>
 <a class="knapp knapp--bla hode__cta" href="{r}kontakt/">Få et tilbud</a>
-<a class="ring" href="tel:+4741449843" aria-label="Ring Heimdal Bygg på 414 49 843">{ikon("tlf")}</a>
+<a class="ring" href="tel:+4792431505" aria-label="Ring Heimdal Bygg på 924 31 505">{ikon("tlf")}</a>
 <button type="button" class="menyknapp" aria-expanded="false" aria-controls="mobilmeny" aria-label="Meny"><i></i></button>
 </div>
 <nav class="mobilmeny" id="mobilmeny" aria-label="Mobilmeny" inert><div class="mobilmeny__lenker"><p>Tjenester</p><div class="mobilmeny__sub">{sub}</div>{meny}</div>
-<div class="mobilmeny__bunn"><a class="knapp knapp--lys" href="{r}kontakt/">Få et tilbud{ikon("pil")}</a><a href="tel:+4741449843">{ikon("tlf")}414 49 843</a></div></nav>
+<div class="mobilmeny__bunn"><a class="knapp knapp--lys" href="{r}kontakt/">Få et tilbud{ikon("pil")}</a><a href="tel:+4792431505">{ikon("tlf")}924 31 505</a></div></nav>
 </header>
 <main id="innhold">
 {body}
@@ -296,7 +296,7 @@ def tjeneste(t):
 <section class="seksjon seksjon--tett"><div class="ramme"><h2>Andre tjenester</h2>{tjenestekort(r, t["slug"])}</div></section>
 {cta(r)}''',
           ld({"@type": "Service", "name": t["name"], "serviceType": t["name"], "description": t["description"], "url": BASE + sti, "areaServed": {"@type": "City", "name": "Trondheim"},
-              "provider": {"@type": "GeneralContractor", "@id": BASE + "#bedrift", "name": "Heimdal Bygg AS", "telephone": "+4741449843", "url": BASE}},
+              "provider": {"@type": "GeneralContractor", "@id": BASE + "#bedrift", "name": "Heimdal Bygg AS", "telephone": "+4792431505", "url": BASE}},
              smuler(ledd),
              faq_ld(t["faq"])))
 
@@ -362,7 +362,7 @@ def om_oss():
 def kontakt():
     r, ledd = "../", [("Kontakt", "kontakt/")]
     skriv("kontakt/", "Kontakt Heimdal Bygg | Få tilbud på oppussing i Trondheim",
-          "Ring Håkon på 414 49 843 eller Eirik på 924 31 505, eller send e-post til stavelie@heimdalbygg.no. Heimdal Bygg, Industriveien 39c, 7080 Heimdal.", f'''{brod(r, ledd)}
+          "Ring Eirik på 924 31 505, eller send e-post til stavelie@heimdalbygg.no. Heimdal Bygg, Industriveien 39c, 7080 Heimdal.", f'''{brod(r, ledd)}
 <section class="sidetopp"><div class="ramme delt delt--topp"><div><h1>Få et tilbud</h1><p class="stor">Fortell kort hva du vil ha gjort. Tilbudet er uforpliktende.</p>
 <form class="skjema" action="{r}api/kontakt" method="post" enctype="multipart/form-data">
 <label>Navn<input name="navn" autocomplete="name" maxlength="100" required></label>
@@ -391,7 +391,7 @@ print(len(sider), "sider")
 
 # llms.txt: kort og korrekt oversikt for AI-tjenester
 (ROOT / "llms.txt").write_text("# Heimdal Bygg AS\n\n> " + OM + "\n\n## Fakta\n" + "".join(f"- {a}: {c}\n" for a, c in FAKTA)
-    + "\n## Kontakt\n- Håkon Stavelie: 414 49 843\n- Eirik Stavelie: 924 31 505\n- E-post: stavelie@heimdalbygg.no\n- Kontaktside: " + BASE + "kontakt/\n"
+    + "\n## Kontakt\n- Eirik Stavelie: 924 31 505\n- E-post: stavelie@heimdalbygg.no\n- Kontaktside: " + BASE + "kontakt/\n"
     + "\n## Tjenester\n" + "".join(f"- [{t['name']}]({BASE}{t['slug']}/): {t['card']}\n" for t in TJENESTER)
     + "\n## Prosjekter\n" + "".join(f"- [{p['name']}]({BASE}prosjekter/{p['slug']}/): {p['lead']}\n" for p in PROSJEKTER)
     + "\n## Spørsmål og svar\n" + "".join(f"\n### {q}\n{re.sub('<[^>]+>', '', a)}\n" for q, a in {**dict(FAQ), **{q: a for t in TJENESTER for q, a in t["faq"]}}.items()), encoding="utf-8", newline="\n")
