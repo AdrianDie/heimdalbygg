@@ -38,7 +38,8 @@ export default {
     const type = felt('type', 40);
     const budsjett = felt('budsjett', 40);
     const oppstart = felt('oppstart', 40);
-    if (!VALG.type.includes(type) || !VALG.budsjett.includes(budsjett) || !VALG.oppstart.includes(oppstart)) return svar('Velg type jobb, budsjett og oppstart.', 400);
+    // Valgfrie felt: tomme er greit, men bare verdier fra listene godtas
+    if ([['type', type], ['budsjett', budsjett], ['oppstart', oppstart]].some(([k, v]) => v && !VALG[k].includes(v))) return svar('Ugyldig valg i skjemaet.', 400);
     if (!navn || !jobb || telefon.replace(/\D/g, '').length < 8) return svar('Fyll ut navn, telefonnummer og hva du vil ha gjort.', 400);
 
     const bilder = data.getAll('bilder').filter((b) => typeof b !== 'string' && b.size);
@@ -51,8 +52,8 @@ export default {
       await env.EMAIL.send({
         from: { email: 'nettside@heimdalbygg.no', name: 'Heimdal Bygg nettside' },
         to: env.MOTTAKER, // settes i wrangler.jsonc
-        subject: `${type} | ${budsjett} | ${oppstart} | ${navn}`,
-        text: `Navn: ${navn}\nTelefon: ${telefon}\nType jobb: ${type}\nBudsjett: ${budsjett}\nOppstart: ${oppstart}\n\n${jobb}\n\nBilder: ${bilder.length}\n\nSendt fra skjemaet på heimdalbygg.no. Ring kunden, denne e-posten kan ikke besvares.`,
+        subject: [type, budsjett, oppstart, navn].filter(Boolean).join(' | '),
+        text: `Navn: ${navn}\nTelefon: ${telefon}\nType jobb: ${type || 'Ikke oppgitt'}\nBudsjett: ${budsjett || 'Ikke oppgitt'}\nOppstart: ${oppstart || 'Ikke oppgitt'}\n\n${jobb}\n\nBilder: ${bilder.length}\n\nSendt fra skjemaet på heimdalbygg.no. Ring kunden, denne e-posten kan ikke besvares.`,
         attachments: filer.map((content, i) => {
           const type = bildetype(content);
           return { content, filename: `bilde-${i + 1}.${type}`, type: `image/${type.replace('jpg', 'jpeg')}`, disposition: 'attachment' };
@@ -60,7 +61,7 @@ export default {
       });
     } catch (e) {
       console.error('Skjemaet ble ikke sendt', e.code, e.message);
-      return svar('Meldingen ble ikke sendt. Ring oss på 924 31 505, eller send en e-post.', 502);
+      return svar('Meldingen ble ikke sendt. Prøv igjen, eller send en e-post til stavelie@heimdalbygg.no.', 502);
     }
     return svar(takk);
   },

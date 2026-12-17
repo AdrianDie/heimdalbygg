@@ -357,23 +357,24 @@ def om_oss():
 def kontakt():
     r, ledd = "../", [("Kontakt", "kontakt/")]
     skriv("kontakt/", "Kontakt Heimdal Bygg | Få tilbud på oppussing i Trondheim",
-          "Send en forespørsel til Heimdal Bygg med bilder, budsjett og ønsket oppstart. Industriveien 39c, 7080 Heimdal.", f'''{brod(r, ledd)}
+          "Send en forespørsel til Heimdal Bygg, gjerne med bilder og omtrentlig budsjett. Industriveien 39c, 7080 Heimdal.", f'''{brod(r, ledd)}
 <section class="sidetopp"><div class="ramme delt delt--topp"><div><h1>Send en forespørsel</h1><p class="stor">Fortell hva du vil ha gjort, så tar vi kontakt. Tilbudet er uforpliktende.</p>
 <form class="skjema" action="{r}api/kontakt" method="post" enctype="multipart/form-data">
 <label>Navn<input name="navn" autocomplete="name" maxlength="100" required></label>
 <label>Telefon<input name="telefon" type="tel" autocomplete="tel" maxlength="30" pattern="[+0-9 ]{{8,}}" title="Skriv telefonnummeret med minst åtte siffer" required></label>
-<label>Type jobb<select name="type" required><option value="">Velg</option>{"".join(f"<option>{v}</option>" for v in TYPER)}</select></label>
-<label>Omtrentlig budsjett<select name="budsjett" required><option value="">Velg</option>{"".join(f"<option>{v}</option>" for v in BUDSJETT)}</select></label>
-<label>Ønsket oppstart<select name="oppstart" required><option value="">Velg</option>{"".join(f"<option>{v}</option>" for v in OPPSTART)}</select></label>
 <label>Hva vil du ha gjort?<textarea name="jobb" rows="5" maxlength="4000" aria-describedby="jobbhjelp" required></textarea></label><small id="jobbhjelp">Skriv gjerne hvor det er og omtrent hvor stort det er.</small>
 <label>Bilder (valgfritt)<input name="bilder" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="bildehjelp"></label><small id="bildehjelp">Opptil fem bilder av hvordan det ser ut i dag.</small>
+<fieldset class="skjema__valgfritt"><legend>Valgfritt, men hjelper oss å svare raskere</legend>
+<label>Type jobb<select name="type"><option value="">Velg</option>{"".join(f"<option>{v}</option>" for v in TYPER)}</select></label>
+<label>Omtrentlig budsjett<select name="budsjett"><option value="">Velg</option>{"".join(f"<option>{v}</option>" for v in BUDSJETT)}</select></label>
+<label>Ønsket oppstart<select name="oppstart"><option value="">Velg</option>{"".join(f"<option>{v}</option>" for v in OPPSTART)}</select></label></fieldset>
 <label class="skjema__felle" aria-hidden="true">Nettsted<input name="nettsted" tabindex="-1" autocomplete="off"></label>
 <button class="knapp knapp--bla">Send forespørsel</button>
 <p class="skjema__svar" role="status"></p>
 <small>Heimdal Bygg bruker opplysningene til å svare på forespørselen din.</small></form></div>
-<div class="tekst"><h2>Slik går det videre</h2><ul><li>Vi leser alle forespørslene</li><li>Vi tar kontakt hvis jobben passer for oss</li><li>Du får et uforpliktende tilbud</li></ul>
-<p class="haster">Haster det? Ring Eirik på <a href="tel:+4792431505">924&nbsp;31&nbsp;505</a> eller send e-post til <a href="{EPOST}">stavelie@heimdalbygg.no</a>.</p></div></div></section>
-<section class="seksjon seksjon--tett"><div class="ramme"><h2>Industriveien&nbsp;39c, Heimdal</h2><iframe class="kart" src="https://www.google.com/maps?q=Industriveien+39c%2C+7080+Heimdal&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Heimdal Bygg på kart"></iframe></div></section>''', ld(smuler(ledd)))
+<div class="tekst"><h2>Slik går det videre</h2><ul><li>Vi leser alle forespørslene</li><li>Vi tar kontakt hvis jobben passer for oss</li><li>Du får et uforpliktende tilbud</li></ul></div></div></section>
+<section class="seksjon seksjon--tett"><div class="ramme"><h2>Industriveien&nbsp;39c, Heimdal</h2><iframe class="kart" src="https://www.google.com/maps?q=Industriveien+39c%2C+7080+Heimdal&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Heimdal Bygg på kart"></iframe>
+<details class="andre"><summary>Andre måter å kontakte oss{ikon("ned")}</summary><p>E-post: <a href="{EPOST}">stavelie@heimdalbygg.no</a><br>Telefon: <a href="tel:+4792431505">924&nbsp;31&nbsp;505</a> (Eirik)</p></details></div></section>''', ld(smuler(ledd)))
 
 
 forside()

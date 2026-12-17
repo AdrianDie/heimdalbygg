@@ -281,7 +281,14 @@ button { font: inherit; color: inherit; }
 .skjema--sendt > :not(.skjema__svar) { display: none; }
 .skjema--sendt .skjema__svar { padding: 28px; background: var(--lys); font-size: 18px; }
 .skjema select { width: 100%; min-height: 54px; padding: 13px 16px; border: 1px solid #6d7f95; border-radius: 2px; background: #fff; color: var(--tekst); font: 400 16px/1.5 Sora, system-ui, sans-serif; }
-.haster { padding-top: 18px; border-top: 1px solid var(--linje); font-size: 15px; }
+.skjema__valgfritt { display: grid; gap: 22px; margin: 6px 0 0; padding: 22px 0 0; border: 0; border-top: 1px solid var(--linje); }
+.skjema__valgfritt legend { float: left; width: 100%; margin-bottom: 0; color: var(--natt); font-size: 15px; font-weight: 500; }
+.andre { margin-top: 32px; border-top: 1px solid var(--linje); border-bottom: 1px solid var(--linje); }
+.andre summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; color: var(--natt); font-size: 15px; cursor: pointer; list-style: none; }
+.andre summary::-webkit-details-marker { display: none; }
+.andre[open] .ikon { transform: rotate(180deg); }
+.andre p { padding-bottom: 18px; font-size: 15px; }
+.andre a { color: var(--bla); }
 .cta .knapper { margin-top: 0; }
 .kart { display: block; width: 100%; height: 360px; border: 0; }
 .fot { padding-block: 48px 28px; background: var(--natt); color: #fff; font-size: 15px; }
