@@ -50,21 +50,27 @@ export default {
     const filer = await Promise.all(bilder.map((b) => b.arrayBuffer()));
     if (!filer.every(bildetype)) return svar('Du kan bare legge ved bilder (JPG, PNG eller WebP).', 415);
 
-    try {
-      await env.EMAIL.send({
-        from: { email: 'nettside@heimdalbygg.no', name: 'Heimdal Bygg nettside' },
-        to: env.MOTTAKER, // settes i wrangler.jsonc
-        ...(epost && { replyTo: { email: epost, name: navn } }),
-        subject: [type, budsjett, oppstart, navn].filter(Boolean).join(' | '),
-        text: `Navn: ${navn}\nTelefon: ${telefon}\nE-post: ${epost || 'Ikke oppgitt'}\nType jobb: ${type || 'Ikke oppgitt'}\nBudsjett: ${budsjett || 'Ikke oppgitt'}\nOppstart: ${oppstart || 'Ikke oppgitt'}\n\n${jobb}\n\nBilder: ${bilder.length}\n\nSendt fra skjemaet på heimdalbygg.no. ${epost ? 'Trykk Svar for å svare kunden på e-post.' : 'Kunden oppga ikke e-post, så ring for å svare.'}`,
-        attachments: filer.map((content, i) => {
-          const type = bildetype(content);
-          return { content, filename: `bilde-${i + 1}.${type}`, type: `image/${type.replace('jpg', 'jpeg')}`, disposition: 'attachment' };
-        }),
-      });
-    } catch (e) {
-      console.error('Skjemaet ble ikke sendt', e.code, e.message);
-      return svar('Meldingen ble ikke sendt. Prøv igjen, eller send en e-post til stavelie@heimdalbygg.no.', 502);
+    const melding = {
+      from: { email: 'nettside@heimdalbygg.no', name: 'Heimdal Bygg nettside' },
+      to: env.MOTTAKER, // settes i wrangler.jsonc
+      ...(epost && { replyTo: { email: epost, name: navn } }),
+      subject: [type, budsjett, oppstart, navn].filter(Boolean).join(' | '),
+      text: `Navn: ${navn}\nTelefon: ${telefon}\nE-post: ${epost || 'Ikke oppgitt'}\nType jobb: ${type || 'Ikke oppgitt'}\nBudsjett: ${budsjett || 'Ikke oppgitt'}\nOppstart: ${oppstart || 'Ikke oppgitt'}\n\n${jobb}\n\nBilder: ${bilder.length}\n\nSendt fra skjemaet på heimdalbygg.no. ${epost ? 'Trykk Svar for å svare kunden på e-post.' : 'Kunden oppga ikke e-post, så ring for å svare.'}`,
+      attachments: filer.map((content, i) => {
+        const type = bildetype(content);
+        return { content, filename: `bilde-${i + 1}.${type}`, type: `image/${type.replace('jpg', 'jpeg')}`, disposition: 'attachment' };
+      }),
+    };
+    // Én ny runde ved midlertidige feil, så kunden sjelden trenger å sende på nytt
+    for (let forsok = 1; ; forsok++) {
+      try {
+        await env.EMAIL.send(melding);
+        break;
+      } catch (e) {
+        console.error('Skjemaet ble ikke sendt', forsok, e.code, e.message);
+        if (forsok === 2) return svar('Noe gikk galt, så meldingen ble ikke sendt. Trykk «Send forespørsel» en gang til. Virker det fortsatt ikke, send en e-post til stavelie@heimdalbygg.no.', 502);
+        await new Promise((ok) => setTimeout(ok, 1000));
+      }
     }
     return svar(takk);
   },

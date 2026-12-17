@@ -134,7 +134,7 @@ if (skjema) {
       skjema.classList.add('skjema--sendt');
       melding.scrollIntoView({ block: 'center', behavior: 'instant' });
     } catch (f) {
-      si(f instanceof TypeError || !f.message ? 'Meldingen ble ikke sendt. Prøv igjen, eller send en e-post til stavelie@heimdalbygg.no.' : f.message, true);
+      si(f instanceof TypeError || !f.message ? 'Noe gikk galt, så meldingen ble ikke sendt. Trykk «Send forespørsel» en gang til. Virker det fortsatt ikke, send en e-post til stavelie@heimdalbygg.no.' : f.message, true);
     }
     send.disabled = false;
   });
