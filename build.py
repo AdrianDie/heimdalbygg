@@ -173,7 +173,7 @@ BEDRIFT = {
     "knowsAbout": ["Oppussing av bad", "Våtrom og membran", "Flislegging", "Tilbygg og påbygg", "Tak og undertak", "Vinduer og dører", "Oppussing av bolig", "Murerarbeid"],
     "contactPoint": [{"@type": "ContactPoint", "name": n, "telephone": t, "contactType": "customer service", "areaServed": "NO", "availableLanguage": "Norwegian"}
                      for n, t in (("Eirik Stavelie", "+4792431505"),)],
-    "sameAs": ["https://www.facebook.com/Heimdalbygg/", "https://www.instagram.com/heimdalbygg/"],
+    "sameAs": ["https://www.facebook.com/Heimdalbygg/", "https://www.instagram.com/heimdalbygg/", "https://www.snapchat.com/add/heimdalbygg"],
     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Tjenester", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t["name"], "url": BASE + t["slug"] + "/"}} for t in TJENESTER]},
 }
@@ -239,7 +239,7 @@ def skriv(sti, title, desc, body, data=""):
 <footer class="fot"><div class="ramme">
 <div class="fot__lenker"><div><img src="{r}assets/logo-hvit.png" width="400" height="406" alt="Heimdal Bygg" loading="lazy"><p>Industriveien 39c<br>7080 Heimdal</p></div>
 <div><h3>Tjenester</h3>{sub}</div><div><h3>Heimdal Bygg</h3>{meny}</div>
-<div><h3>Følg oss</h3><a href="https://www.facebook.com/Heimdalbygg/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/heimdalbygg/" target="_blank" rel="noopener">Instagram</a></div></div>
+<div><h3>Følg oss</h3><a href="https://www.facebook.com/Heimdalbygg/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/heimdalbygg/" target="_blank" rel="noopener">Instagram</a><a href="https://www.snapchat.com/add/heimdalbygg" target="_blank" rel="noopener">Snapchat</a></div></div>
 <div class="fot__bunn"><p>&copy; 2026 Heimdal Bygg AS. Org.nr. 999 136 001</p><p>Nettside levert av <a href="https://etdconsulting.no" target="_blank" rel="noopener">ETD Consulting</a></p></div>
 </div></footer>
 <dialog class="lysboks" aria-label="Bilde"><button type="button" data-lukk aria-label="Lukk">{ikon("lukk")}</button><button type="button" data-steg="-1" aria-label="Forrige bilde">{ikon("forrige")}</button><img alt=""><button type="button" data-steg="1" aria-label="Neste bilde">{ikon("neste")}</button></dialog>
@@ -259,7 +259,7 @@ def forside():
           f'''{helt("", "eldre-ferdig", "Tømrer og oppussing i&nbsp;Trondheim", "Vi er tre håndverkere som tar totalansvaret for bad, kjøkken, hele boliger, tilbygg og tak. Til avtalt pris og avtalt tid.", '<a class="knapp knapp--lys" href="prosjekter/">Se prosjekter' + ikon("pil") + '</a><a class="knapp knapp--stille" href="kontakt/">Send forespørsel</a></div><div class="helt__google"><a href="#anmeldelser">' + STJERNER + f'<span>{VURDERING[0]} av 5 på Google, {VURDERING[1]} anmeldelser</span></a>', side=False)}
 <section class="trygt" aria-label="Trygghet"><ul class="ramme"><li><a href="{FFV}" target="_blank" rel="noopener">Godkjent våtromsbedrift</a><span>Bad etter våtromsnormen (BVN)</span></li><li><strong>Dokumentert i Boligmappa</strong><span>Både arbeid og produkter</span></li><li><strong>Etablert i 2012</strong><span>Samme gjeng i over ti år</span></li></ul></section>
 <section class="seksjon" id="tjenester"><div class="ramme"><div class="apning"><h2>Hva skal du ha gjort?</h2><p>Vi gjør tømrer- og murerarbeidet selv, for både privatpersoner og entreprenører.</p></div>{tjenestekort("")}</div></section>
-{prosjektrad("", ["bad-pa-byasen", "rehabilitert-gavl", "loftsbad"])}
+{prosjektrad("", ["bad-med-badekar-og-glassvegg", "leilighet-med-teglvegg", "bad-pa-byasen"])}
 {omtaler()}
 <section class="seksjon lys"><div class="ramme delt"><div class="tekst"><h2>Fra vannlekkasje til ny kjeller</h2><p class="stor">Etter en vannlekkasje måtte denne kjelleren bygges opp igjen. Vi avrettet gulvene, la ny laminat og monterte lister og terskler.</p><p><a class="knapp knapp--bla" href="prosjekter/kjeller-etter-vannlekkasje/" style="color:#fff">Se hele prosjektet</a></p></div>
 {foretter("", [("kjeller-for-1", "kjeller-etter-1")]).replace('class="foretter"', 'class="foretter foretter--en"')}</div></section>
