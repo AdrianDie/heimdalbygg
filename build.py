@@ -244,7 +244,7 @@ def skriv(sti, title, desc, body, data=""):
 <div class="fot__lenker"><div><img src="{r}assets/logo-hvit.png" width="400" height="406" alt="Heimdal Bygg" loading="lazy"><p>Industriveien 39c<br>7080 Heimdal</p></div>
 <div><h3>Tjenester</h3>{sub}</div><div><h3>Heimdal Bygg</h3>{meny}</div>
 <div><h3>Følg oss</h3><a href="https://www.facebook.com/Heimdalbygg/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/heimdalbygg/" target="_blank" rel="noopener">Instagram</a></div></div>
-<div class="fot__bunn"><p>&copy; 2026 Heimdal Bygg AS. Org.nr. 999 136 001</p><p>Nettside levert av <a href="https://dmarketing.no" target="_blank" rel="noopener">Dietrichs Marketing</a></p></div>
+<div class="fot__bunn"><p>&copy; 2026 Heimdal Bygg AS. Org.nr. 999 136 001</p><p>Nettside levert av <a href="https://etdconsulting.no" target="_blank" rel="noopener">ETD Consulting</a></p></div>
 </div></footer>
 <dialog class="lysboks" aria-label="Bilde"><button type="button" data-lukk aria-label="Lukk">{ikon("lukk")}</button><button type="button" data-steg="-1" aria-label="Forrige bilde">{ikon("forrige")}</button><img alt=""><button type="button" data-steg="1" aria-label="Neste bilde">{ikon("neste")}</button></dialog>
 <script src="{r}app.js?v={VER}" defer></script>
