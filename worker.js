@@ -60,7 +60,7 @@ export default {
       });
     } catch (e) {
       console.error('Skjemaet ble ikke sendt', e.code, e.message);
-      return svar('Meldingen ble ikke sendt. Ring oss på 414 49 843, eller send en e-post.', 502);
+      return svar('Meldingen ble ikke sendt. Ring oss på 924 31 505, eller send en e-post.', 502);
     }
     return svar(takk);
   },

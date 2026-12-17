@@ -163,7 +163,7 @@ BEDRIFT = {
     "@type": "GeneralContractor", "@id": BASE + "#bedrift", "name": "Heimdal Bygg AS", "url": BASE,
     "logo": BASE + "assets/favicon.png", "image": BASE + "assets/og.jpg",
     "description": "Tømrer- og murerbedrift i Trondheim. Oppussing av bad og våtrom, tilbygg og påbygg, vinduer og dører, murerarbeid og totalentreprise. Godkjent våtromsbedrift (BVN).",
-    "telephone": "+4741449843", "email": "stavelie@heimdalbygg.no", "foundingDate": "2012-11-07", "taxID": "999136001",
+    "telephone": "+4792431505", "email": "stavelie@heimdalbygg.no", "foundingDate": "2012-11-07", "taxID": "999136001",
     "address": {"@type": "PostalAddress", "streetAddress": "Industriveien 39c", "postalCode": "7080", "addressLocality": "Heimdal", "addressRegion": "Trøndelag", "addressCountry": "NO"},
     "areaServed": {"@type": "City", "name": "Trondheim", "sameAs": "https://www.wikidata.org/wiki/Q25804"},
     "geo": {"@type": "GeoCoordinates", "latitude": 63.34665, "longitude": 10.35643},
@@ -172,7 +172,7 @@ BEDRIFT = {
     "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "Godkjent våtromsbedrift", "recognizedBy": {"@type": "Organization", "name": "Fagrådet for våtrom (FFV)", "url": "https://ffv.no/"}},
     "knowsAbout": ["Oppussing av bad", "Våtrom og membran", "Flislegging", "Tilbygg og påbygg", "Tak og undertak", "Vinduer og dører", "Oppussing av bolig", "Murerarbeid"],
     "contactPoint": [{"@type": "ContactPoint", "name": n, "telephone": t, "contactType": "customer service", "areaServed": "NO", "availableLanguage": "Norwegian"}
-                     for n, t in (("Håkon Stavelie", "+4741449843"), ("Eirik Stavelie", "+4792431505"))],
+                     for n, t in (("Eirik Stavelie", "+4792431505"),)],
     "sameAs": ["https://www.facebook.com/Heimdalbygg/", "https://www.instagram.com/heimdalbygg/"],
     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Tjenester", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t["name"], "url": BASE + t["slug"] + "/"}} for t in TJENESTER]},
@@ -291,7 +291,7 @@ def tjeneste(t):
 <section class="seksjon seksjon--tett"><div class="ramme"><h2>Andre tjenester</h2>{tjenestekort(r, t["slug"])}</div></section>
 {cta(r)}''',
           ld({"@type": "Service", "name": t["name"], "serviceType": t["name"], "description": t["description"], "url": BASE + sti, "areaServed": {"@type": "City", "name": "Trondheim"},
-              "provider": {"@type": "GeneralContractor", "@id": BASE + "#bedrift", "name": "Heimdal Bygg AS", "telephone": "+4741449843", "url": BASE}},
+              "provider": {"@type": "GeneralContractor", "@id": BASE + "#bedrift", "name": "Heimdal Bygg AS", "telephone": "+4792431505", "url": BASE}},
              smuler(ledd),
              faq_ld(t["faq"])))
 
@@ -372,7 +372,7 @@ def kontakt():
 <p class="skjema__svar" role="status"></p>
 <small>Heimdal Bygg bruker opplysningene til å svare på forespørselen din.</small></form></div>
 <div class="tekst"><h2>Slik går det videre</h2><ul><li>Vi leser alle forespørslene</li><li>Vi tar kontakt hvis jobben passer for oss</li><li>Du får et uforpliktende tilbud</li></ul>
-<p class="haster">Haster det? Ring Håkon på <a href="tel:+4741449843">414&nbsp;49&nbsp;843</a> eller send e-post til <a href="{EPOST}">stavelie@heimdalbygg.no</a>.</p></div></div></section>
+<p class="haster">Haster det? Ring Eirik på <a href="tel:+4792431505">924&nbsp;31&nbsp;505</a> eller send e-post til <a href="{EPOST}">stavelie@heimdalbygg.no</a>.</p></div></div></section>
 <section class="seksjon seksjon--tett"><div class="ramme"><h2>Industriveien&nbsp;39c, Heimdal</h2><iframe class="kart" src="https://www.google.com/maps?q=Industriveien+39c%2C+7080+Heimdal&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Heimdal Bygg på kart"></iframe></div></section>''', ld(smuler(ledd)))
 
 
@@ -390,7 +390,7 @@ print(len(sider), "sider")
 
 # llms.txt: kort og korrekt oversikt for AI-tjenester
 (ROOT / "llms.txt").write_text("# Heimdal Bygg AS\n\n> " + OM + "\n\n## Fakta\n" + "".join(f"- {a}: {c}\n" for a, c in FAKTA)
-    + "\n## Kontakt\n- Håkon Stavelie: 414 49 843\n- Eirik Stavelie: 924 31 505\n- E-post: stavelie@heimdalbygg.no\n- Kontaktside: " + BASE + "kontakt/\n"
+    + "\n## Kontakt\n- Eirik Stavelie: 924 31 505\n- E-post: stavelie@heimdalbygg.no\n- Kontaktside: " + BASE + "kontakt/\n"
     + "\n## Tjenester\n" + "".join(f"- [{t['name']}]({BASE}{t['slug']}/): {t['card']}\n" for t in TJENESTER)
     + "\n## Prosjekter\n" + "".join(f"- [{p['name']}]({BASE}prosjekter/{p['slug']}/): {p['lead']}\n" for p in PROSJEKTER)
     + "\n## Spørsmål og svar\n" + "".join(f"\n### {q}\n{re.sub('<[^>]+>', '', a)}\n" for q, a in {**dict(FAQ), **{q: a for t in TJENESTER for q, a in t["faq"]}}.items()), encoding="utf-8", newline="\n")

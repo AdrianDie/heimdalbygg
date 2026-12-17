@@ -134,7 +134,7 @@ if (skjema) {
       skjema.classList.add('skjema--sendt');
       melding.scrollIntoView({ block: 'center', behavior: 'instant' });
     } catch (f) {
-      si(f instanceof TypeError || !f.message ? 'Meldingen ble ikke sendt. Prøv igjen, eller ring oss på 414 49 843.' : f.message, true);
+      si(f instanceof TypeError || !f.message ? 'Meldingen ble ikke sendt. Prøv igjen, eller ring oss på 924 31 505.' : f.message, true);
     }
     send.disabled = false;
   });
