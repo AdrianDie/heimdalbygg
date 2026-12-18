@@ -28,7 +28,7 @@ EPOST = "mailto:stavelie@heimdalbygg.no?subject=" + quote("Forespørsel om tilbu
     "Hei!\r\n\r\nHva skal gjøres: \r\nSted: \r\nOmtrentlig størrelse: \r\nØnsket oppstart: \r\n\r\nNavn: \r\nTelefon: \r\n\r\n(Legg gjerne ved bilder)")
 # Valgene i skjemaet. Beløpene er eksempler: Eirik bør bestemme grensene.
 TYPER = ["Bad og våtrom", "Tilbygg og påbygg", "Vinduer og dører", "Oppussing", "Annet"]
-BUDSJETT = ["Vet ikke ennå", "Under 50 000 kr", "50 000–200 000 kr", "200 000–400 000 kr", "Over 400 000 kr"]
+BUDSJETT = ["Vet ikke ennå", "Under 100 000 kr", "100 000–350 000 kr", "350 000–500 000 kr", "Over 500 000 kr"]
 OPPSTART = ["Så snart som mulig", "Innen tre måneder", "Om tre til seks måneder", "Senere"]
 FAKTA = [
     ("Etablert", "2012"), ("Ansatte", "Tre håndverkere"), ("Fag", "Tømrer- og murerarbeid"),
@@ -280,11 +280,16 @@ def tjeneste(t):
     if t.get("plan"):
         h, ingress, punkt = t["plan"]
         plan = f'<section class="seksjon seksjon--tett"><div class="ramme"><div class="apning"><h2>{h}</h2><p>{ingress}</p></div><dl class="liste liste--4">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in punkt)}</dl></div></section>'
+    membran = ""
+    if t.get("membran"):
+        h, avsnitt, (b1, b2) = t["membran"]
+        membran = f'<section class="sidetopp"><div class="ramme delt"><div class="tekst"><h2>{h}</h2>{"".join(f"<p>{x}</p>" for x in avsnitt)}</div><figure>{par(r, b1, b2)}</figure></div></section>'
     galleri = f'<section class="seksjon"><div class="ramme"><h2>Bilder fra jobber</h2>{bilder(r, t["galleri"])}</div></section>' if t["galleri"] else ""
     skriv(sti, t["title"], t["description"], f'''{helt(r, t["hero"], t["h1"], t["lead"], '<a class="knapp knapp--lys" href="../kontakt/">Send forespørsel' + ikon("pil") + '</a>')}
 {brod(r, ledd)}
 <section class="sidetopp"><div class="ramme delt"><div class="tekst"><h2>{t["intro_h2"]}</h2>{intro}<h3>{t["list_h3"]}</h3><ul>{liste}</ul>{outro}</div><figure>{par(r, *t["par"])}{f"<figcaption class={chr(34)}partekst{chr(34)}>{t["partekst"]}</figcaption>" if t.get("partekst") else ""}</figure></div></section>
 {plan}<section class="seksjon lys"><div class="ramme"><h2>Slik foregår jobben</h2>{steg(t["steg"])}</div></section>
+{membran}
 {galleri}
 {prosjektrad(r, t["prosjekter"])}
 {faq(t["faq"]).replace('class="seksjon"', 'class="seksjon lys"')}

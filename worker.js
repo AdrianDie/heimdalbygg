@@ -11,7 +11,7 @@ const bildetype = (buffer) => {
 // Samme valg som i skjemaet (TYPER, BUDSJETT og OPPSTART i build.py). Alt annet avvises.
 const VALG = {
   type: ['Bad og våtrom', 'Tilbygg og påbygg', 'Vinduer og dører', 'Oppussing', 'Annet'],
-  budsjett: ['Vet ikke ennå', 'Under 50 000 kr', '50 000–200 000 kr', '200 000–400 000 kr', 'Over 400 000 kr'],
+  budsjett: ['Vet ikke ennå', 'Under 100 000 kr', '100 000–350 000 kr', '350 000–500 000 kr', 'Over 500 000 kr'],
   oppstart: ['Så snart som mulig', 'Innen tre måneder', 'Om tre til seks måneder', 'Senere'],
 };
 const MAKS = 15 * 1024 * 1024;

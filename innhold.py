@@ -310,6 +310,10 @@ TJENESTER = [
             "Rør og elektro gjennom faste samarbeidspartnere",
         ],
         "outro": "Når badet er ferdig, laster vi opp dokumentasjon av arbeidet og produktene i Boligmappa.",
+        "membran": ("Membranen vi bruker på alle bad", [
+            "På alle våtrom bruker vi Mapeguard WP 200 fra Mapei. Det er en foliemembran som legges på gulv og vegger før flisene, og som hindrer vann og fukt i å trenge inn i konstruksjonen.",
+            "Membransystemet har teknisk godkjenning for bruk i våtrom, og vi legger det etter produsentens anvisning og våtromsnormen. Produktene dokumenteres i Boligmappa sammen med resten av badet.",
+        ], ("eldre-membran", "eldre-ferdig")),
         "steg": [
             ("Samtale og tilbud", "Vi går gjennom ønskene dine og gir et uforpliktende tilbud."),
             ("Riving og forarbeid", "Det gamle badet rives, og gulv og vegger klargjøres."),
@@ -322,7 +326,7 @@ TJENESTER = [
             ("Ordner dere rørlegger og elektriker?",
              "Ja. Vi har faste samarbeidspartnere innen VVS og elektro, blant andre Rørkompaniet Eft. og O.Løkken, og koordinerer dem for deg, så du har én kontaktperson gjennom hele jobben."),
             ("Hva koster det å pusse opp et bad?",
-             "Det avhenger av størrelsen på badet, valg av flis og innredning og hvor mye som må gjøres med rør og elektro. Ta kontakt, så gir vi deg et uforpliktende tilbud på akkurat ditt bad."),
+             "Et komplett bad med rørlegger og elektriker koster i dag fra rundt 350 000 til 500 000 kr. Prisen avhenger av størrelsen på badet, valg av flis og innredning og hvor mye som må gjøres med rør og elektro. Ta kontakt, så gir vi deg et uforpliktende tilbud på akkurat ditt bad."),
             ("Hvor holder dere til?",
              "Vi holder til i Industriveien 39c på Heimdal og tar oppdrag i Trondheim og omegn."),
         ],
