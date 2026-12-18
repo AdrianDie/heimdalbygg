@@ -112,7 +112,7 @@ def steg(punkt):
 
 
 def faq(punkt):
-    return '<section class="seksjon"><div class="ramme smal"><h2>Spørsmål og svar</h2><div class="faq">' + "".join(
+    return '<section class="seksjon"><div class="ramme"><h2>Spørsmål og svar</h2><div class="faq">' + "".join(
         f'<details><summary>{q}{ikon("ned")}</summary><p>{a}</p></details>' for q, a in punkt) + "</div></div></section>"
 
 

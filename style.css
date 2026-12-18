@@ -249,7 +249,7 @@ button { font: inherit; color: inherit; }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; color: var(--natt); font-size: 17px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq [open] .ikon { transform: rotate(180deg); }
-.faq details p { padding: 0 32px 22px 0; }
+.faq details p { max-width: 75ch; padding: 0 32px 22px 0; }
 
 /* Kontaktfelt og bunn */
 .cta { padding-block: clamp(52px, 7vw, 96px); background: var(--bla); color: #fff; }
