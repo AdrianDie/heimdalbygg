@@ -28,7 +28,7 @@ EPOST = "mailto:stavelie@heimdalbygg.no?subject=" + quote("Forespørsel om tilbu
     "Hei!\r\n\r\nHva skal gjøres: \r\nSted: \r\nOmtrentlig størrelse: \r\nØnsket oppstart: \r\n\r\nNavn: \r\nTelefon: \r\n\r\n(Legg gjerne ved bilder)")
 # Valgene i skjemaet. Beløpene er eksempler: Eirik bør bestemme grensene.
 TYPER = ["Bad og våtrom", "Tilbygg og påbygg", "Vinduer og dører", "Oppussing", "Annet"]
-BUDSJETT = ["Vet ikke ennå", "Under 100 000 kr", "100 000–350 000 kr", "350 000–500 000 kr", "Over 500 000 kr"]
+BUDSJETT = ["Vet ikke ennå", "Under 50 000 kr", "50 000–100 000 kr", "100 000–200 000 kr", "200 000–350 000 kr", "350 000–500 000 kr", "Over 500 000 kr"]
 OPPSTART = ["Så snart som mulig", "Innen tre måneder", "Om tre til seks måneder", "Senere"]
 FAKTA = [
     ("Etablert", "2012"), ("Ansatte", "Tre håndverkere"), ("Fag", "Tømrer- og murerarbeid"),
