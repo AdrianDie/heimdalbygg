@@ -85,6 +85,13 @@ FOTO = {
     "kjokken-hvit": "Kjøkken med hvite fronter, mørk benkeplate og bardisk",
     "vaskerom": "Vaskerom med vaskemaskin og tørketrommel i høyden",
     "membran-1": "Membran på vegger og gulv, med tette rørgjennomføringer",
+    "stegbad-for-1": "Det gamle badet med runde dusjvegger og flis fra gulv til tak",
+    "stegbad-for-2": "Gammel servant og brune gulvfliser før riving",
+    "stegbad-reisverk": "Badet revet ned til reisverket, med nye rør og innbyggingssisterne",
+    "stegbad-ror": "Nye rør og avløp i veggen før den lukkes",
+    "stegbad-ferdig-1": "Ferdig bad med grå storformatflis, dusj bak sort glassvegg og vegghengt toalett",
+    "stegbad-ferdig-2": "Dusj bak glassvegg, rundt speil og hvit servant i det ferdige badet",
+    "stegbad-ferdig-3": "Vaskemaskin og toalett innerst i det ferdige badet",
     "membran-rom": "Blå foliemembran, Mapeguard WP 200, på vegger og gulv i et bad før flislegging",
     "membran-naer": "Mapeguard WP 200 med tettebånd i hjørnet og ved sluket",
 }
@@ -101,6 +108,18 @@ PROSJEKTER = [
             ("Det ferdige badet", "Dusjen ligger bak en glassvegg, med slukrenna inntil veggen og en flislagt nisje med lys.", ["bad-eik", "bad-eik-dusj", "bad-eik-servant", "bad-eik-skap"]),
         ],
         "partnere": "O.Løkken, Rørkompaniet Eft., XL-Bygg Sandmoen, Norfloor og Mal Proff",
+    },
+    {
+        "slug": "nytt-bad-steg-for-steg", "gjort": "Revet ned til reisverket, ny membran, flis og innredning.", "kat": "bad", "tjeneste": "bad-og-vatrom", "name": "Nytt bad, steg for steg", "sted": "Bad og våtrom",
+        "title": "Nytt bad steg for steg, fra riving til ferdig | Heimdal Bygg",
+        "lead": "Det gamle badet ble revet helt ned. Her ser du hvert steg, fra åpne vegger og membran til ferdig bad.",
+        "hero": None, "kort": "stegbad-ferdig-2",
+        "deler": [
+            ("Før", "Badet hadde runde dusjvegger, små fliser og en gammel servant.", ["stegbad-for-1", "stegbad-for-2"]),
+            ("Åpne vegger", "Vi rev ned til reisverket. Nye rør, avløp og sisterne for vegghengt toalett ble lagt inn før veggene ble lukket.", ["stegbad-reisverk", "stegbad-ror"]),
+            ("Membran", "Gulv og vegger ble dekket med Mapeguard WP 200, og alle skjøter og rørgjennomføringer ble tettet før flisleggingen.", ["membran-rom", "membran-naer"]),
+            ("Ferdig bad", "Grå storformatflis, dusj bak sort glassvegg, rundt speil og plass til vaskemaskin.", ["stegbad-ferdig-1", "stegbad-ferdig-2", "stegbad-ferdig-3"]),
+        ],
     },
     {
         "slug": "bad-med-badekar-og-glassvegg", "gjort": "Badekar, dusj bak glass og servant i mørkt tre.", "kat": "bad", "tjeneste": "bad-og-vatrom", "name": "Bad med badekar og glassvegg", "sted": "Bad og våtrom",
