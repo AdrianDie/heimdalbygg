@@ -92,6 +92,7 @@ FOTO = {
     "stegbad-ferdig-1": "Ferdig bad med grå storformatflis, dusj bak sort glassvegg og vegghengt toalett",
     "stegbad-ferdig-2": "Dusj bak glassvegg, rundt speil og hvit servant i det ferdige badet",
     "stegbad-ferdig-3": "Vaskemaskin og toalett innerst i det ferdige badet",
+    "bad-badekar-hero": "Lyst bad med badekar, dusj bak glassvegg og servant i mørkt tre under et opplyst speil",
     "membran-rom": "Blå foliemembran, Mapeguard WP 200, på vegger og gulv i et bad før flislegging",
     "membran-naer": "Mapeguard WP 200 med tettebånd i hjørnet og ved sluket",
 }
@@ -313,7 +314,7 @@ TJENESTER = [
         "description": "Heimdal Bygg pusser opp bad og våtrom i Trondheim. BVN-godkjent våtromsbedrift med faste partnere på rør og elektro. Ett tilbud og én kontaktperson.",
         "h1": "Oppussing av bad i Trondheim",
         "lead": "Heimdal Bygg er godkjent våtromsbedrift i Trondheim og tar hele jobben: riving, membran, flis, innredning og koordinering av rørlegger og elektriker. Du får ett tilbud og én kontaktperson.",
-        "hero": "bad-terrazzo",
+        "hero": "bad-badekar-hero",
         "par": ('bad-eik-dusj', 'eldre-varmekabler'),
         "galleri": ["bad-mork-2", "bad-tre-speil", "bad-loft-gra", "bad-mork-1"],
         "prosjekter": ["bad-med-badekar-og-glassvegg", "bad-pa-byasen", "bad-med-sort-dusjdor"],
