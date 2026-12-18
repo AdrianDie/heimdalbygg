@@ -85,6 +85,8 @@ FOTO = {
     "kjokken-hvit": "Kjøkken med hvite fronter, mørk benkeplate og bardisk",
     "vaskerom": "Vaskerom med vaskemaskin og tørketrommel i høyden",
     "membran-1": "Membran på vegger og gulv, med tette rørgjennomføringer",
+    "membran-rom": "Blå foliemembran, Mapeguard WP 200, på vegger og gulv i et bad før flislegging",
+    "membran-naer": "Mapeguard WP 200 med tettebånd i hjørnet og ved sluket",
 }
 
 # "deler" er bildegrupper: (overskrift, tekst, bilder). "hero" er bredt toppbilde, eller None.
@@ -313,7 +315,7 @@ TJENESTER = [
         "membran": ("Membranen vi bruker på alle bad", [
             "På alle våtrom bruker vi Mapeguard WP 200 fra Mapei. Det er en foliemembran som legges på gulv og vegger før flisene, og som hindrer vann og fukt i å trenge inn i konstruksjonen.",
             "Membransystemet har teknisk godkjenning for bruk i våtrom, og vi legger det etter produsentens anvisning og våtromsnormen. Produktene dokumenteres i Boligmappa sammen med resten av badet.",
-        ], ("eldre-membran", "eldre-ferdig")),
+        ], ("membran-rom", "membran-naer")),
         "steg": [
             ("Samtale og tilbud", "Vi går gjennom ønskene dine og gir et uforpliktende tilbud."),
             ("Riving og forarbeid", "Det gamle badet rives, og gulv og vegger klargjøres."),
