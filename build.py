@@ -256,9 +256,9 @@ def skriv(sti, title, desc, body, data=""):
 
 
 def forside():
-    skriv("", "Heimdal Bygg AS | Tømrer og oppussing i Trondheim",
+    skriv("", "Heimdal Bygg AS | Tømrer, murer og oppussing i Trondheim",
           "Heimdal Bygg pusser opp bad, kjøkken og hele boliger i Trondheim. Tømrer- og murerarbeid, tilbygg, vinduer og dører. Godkjent våtromsbedrift, etablert 2012.",
-          f'''{helt("", "eldre-ferdig", "Tømrer og oppussing i&nbsp;Trondheim", "Vi er tre håndverkere som tar totalansvaret for bad, kjøkken, hele boliger, tilbygg og tak. Til avtalt pris og avtalt tid.", '<a class="knapp knapp--lys" href="prosjekter/">Se prosjekter' + ikon("pil") + '</a><a class="knapp knapp--stille" href="kontakt/">Send forespørsel</a></div><div class="helt__google"><a href="#anmeldelser">' + STJERNER + f'<span>{VURDERING[0]} av 5 på Google, {VURDERING[1]} anmeldelser</span></a>', side=False)}
+          f'''{helt("", "eldre-ferdig", "Tømrer, murer og oppussing i&nbsp;Trondheim", "Vi er tre håndverkere som tar totalansvaret for bad, kjøkken, hele boliger, tilbygg og tak. Til avtalt pris og avtalt tid.", '<a class="knapp knapp--lys" href="prosjekter/">Se prosjekter' + ikon("pil") + '</a><a class="knapp knapp--stille" href="kontakt/">Send forespørsel</a></div><div class="helt__google"><a href="#anmeldelser">' + STJERNER + f'<span>{VURDERING[0]} av 5 på Google, {VURDERING[1]} anmeldelser</span></a>', side=False)}
 <section class="trygt" aria-label="Trygghet"><ul class="ramme"><li><a href="{FFV}" target="_blank" rel="noopener">Godkjent våtromsbedrift</a><span>Bad etter våtromsnormen (BVN)</span></li><li><strong>Dokumentert i Boligmappa</strong><span>Både arbeid og produkter</span></li><li><strong>Etablert i 2012</strong><span>Samme gjeng i over ti år</span></li></ul></section>
 <section class="seksjon" id="tjenester"><div class="ramme"><div class="apning"><h2>Hva skal du ha gjort?</h2><p>Vi gjør tømrer- og murerarbeidet selv, for både privatpersoner og entreprenører.</p></div>{tjenestekort("")}</div></section>
 {prosjektrad("", ["bad-med-badekar-og-glassvegg", "leilighet-med-teglvegg", "bad-pa-byasen"])}
