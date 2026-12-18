@@ -487,6 +487,7 @@ PARTNERE = [
 
 PARTNERLENKER = {
     "O.Løkken": "https://lokken.no/",
+    "Rørkompaniet Eft.": "https://www.vvseksperten.no/rorlegger/vikhammer/rorkompaniet-eft.-as",
     "Norfloor": "https://www.norfloor.no/",
     "XL-Bygg Sandmoen": "https://www.xl-bygg.no/butikker/xl-bygg-sandmoen",
     "Mal Proff": "https://www.malproff.no/",
