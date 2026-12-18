@@ -491,6 +491,7 @@ PARTNERLENKER = {
     "XL-Bygg Sandmoen": "https://www.xl-bygg.no/butikker/xl-bygg-sandmoen",
     "Mal Proff": "https://www.malproff.no/",
     "Ceramics": "https://ceramics.no/",
+    "Trondheim Kobber & Blikkslager": "https://www.trondheimkobberogblikk.no/",
 }
 
 TJENESTER = [
