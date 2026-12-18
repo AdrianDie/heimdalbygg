@@ -485,6 +485,14 @@ PARTNERE = [
     ("", "Trondheim Kobber & Blikkslager", "Blikkenslager", 0, 0),
 ]
 
+PARTNERLENKER = {
+    "O.Løkken": "https://lokken.no/",
+    "Norfloor": "https://www.norfloor.no/",
+    "XL-Bygg Sandmoen": "https://www.xl-bygg.no/butikker/xl-bygg-sandmoen",
+    "Mal Proff": "https://www.malproff.no/",
+    "Ceramics": "https://ceramics.no/",
+}
+
 TJENESTER = [
     {
         "slug": "bad-og-vatrom",

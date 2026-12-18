@@ -244,6 +244,8 @@ button { font: inherit; color: inherit; }
 .partnere img, .partnere strong { height: 46px; }
 .partnere img { width: auto; max-width: 100%; object-fit: contain; }
 .partnere strong { display: flex; align-items: center; font-weight: 600; line-height: 1.25; }
+.partnere li > a { display: flex; flex: 1; width: 100%; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; color: inherit; text-decoration: none; }
+.partnere li:has(> a):hover { border-color: var(--bla); }
 .faq { border-bottom: 1px solid var(--linje); }
 .faq details { border-top: 1px solid var(--linje); }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; color: var(--natt); font-size: 17px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; }

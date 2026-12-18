@@ -8,7 +8,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-from innhold import FAQ, FLERE, FOTO, INSTAGRAM, OMTALER, PARTNERE, PROSJEKTER, STEG, TJENESTER, VURDERING
+from innhold import FAQ, FLERE, FOTO, INSTAGRAM, OMTALER, PARTNERE, PARTNERLENKER, PROSJEKTER, STEG, TJENESTER, VURDERING
 
 ROOT = Path(__file__).parent
 BASE = "https://www.heimdalbygg.no/"
@@ -102,9 +102,11 @@ def tjenestekort(r, skip=None):
 
 
 def partnere(r):
-    return '<ul class="partnere">' + "".join(
-        "<li>" + (f'<img src="{r}assets/partnere/{f}" alt="{escape(n)}" width="{w}" height="{h}" loading="lazy">' if f else f"<strong>{escape(n)}</strong>")
-        + f"<span>{fag}</span></li>" for f, n, fag, w, h in PARTNERE) + "</ul>"
+    def inn(f, n, fag, w, h):
+        merke = f'<img src="{r}assets/partnere/{f}" alt="{escape(n)}" width="{w}" height="{h}" loading="lazy">' if f else f"<strong>{escape(n)}</strong>"
+        lenke = PARTNERLENKER.get(n)
+        return f'<a href="{lenke}" target="_blank" rel="noopener">{merke}<span>{fag}</span></a>' if lenke else f"{merke}<span>{fag}</span>"
+    return '<ul class="partnere">' + "".join(f"<li>{inn(*p)}</li>" for p in PARTNERE) + "</ul>"
 
 
 def steg(punkt):
